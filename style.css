@@ -2010,23 +2010,13 @@ html[data-theme="light"] .footer-icon-dark {
   :is(.feature-grid, #articles-grid) .article-card {
     transition: transform 220ms ease-out, border-color 180ms, box-shadow 220ms;
   }
-  :is(.feature-grid, #articles-grid) .article-card::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(ellipse 90px 75px at var(--card-light-x, 50%) var(--card-light-y, 40%), rgb(255 255 255 / 18%), transparent);
-    opacity: 0;
-    transition: opacity 180ms ease-out;
-  }
   :is(.feature-grid, #articles-grid) .article-card:hover {
-    transform: translateY(-3px) scale(1.025);
+    transform: translateY(-3px) scale(1.015);
   }
-  :is(.feature-grid, #articles-grid) .article-card:hover::after { opacity: 1; }
   :is(.feature-grid, #articles-grid) .article-card-image {
     transition: transform 240ms ease-out;
   }
-  :is(.feature-grid, #articles-grid) .article-card:hover .article-card-image { transform: scale(1.035); }
+  :is(.feature-grid, #articles-grid) .article-card:hover .article-card-image { transform: scale(1.025); }
 }
 
 :is(.feature-grid, #articles-grid) .article-content { padding: clamp(12px, 2vw, 22px); }

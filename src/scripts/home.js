@@ -37,21 +37,6 @@ if (config && grid) {
   let renderId = 0
   let voteCounts
 
-  const cardMotion = window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)')
-  for (const section of [showcase, grid]) {
-    section?.addEventListener('pointermove', (event) => {
-      if (!cardMotion.matches || event.pointerType !== 'mouse') return
-      const card = event.target.closest('.article-card')
-      if (!card) return
-
-      const { left, top, width, height } = card.getBoundingClientRect()
-      const x = Math.min(1, Math.max(0, (event.clientX - left) / width))
-      const y = Math.min(1, Math.max(0, (event.clientY - top) / height))
-      card.style.setProperty('--card-light-x', `${x * 100}%`)
-      card.style.setProperty('--card-light-y', `${y * 100}%`)
-    })
-  }
-
   const escapeHtml = (value) => String(value ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
