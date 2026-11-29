@@ -7,6 +7,7 @@
     "dev": "astro dev --host 0.0.0.0",
     "prebuild": "npm run generate:related && npm run generate:read-times",
     "build": "astro build",
+    "postbuild": "node scripts/normalize-sitemap.cjs",
     "build:ci": "npm run build",
     "preview": "astro preview --host 0.0.0.0",
     "lint": "eslint scripts tests src/scripts workers astro.config.mjs eslint.config.cjs --ext .js,.cjs,.mjs",
