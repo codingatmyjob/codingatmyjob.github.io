@@ -1,0 +1,1 @@
+import{t as e}from"./status-hub.Bi7vzXKY.js";var t=document.querySelector(`.status-hub`);if(t){let n=t.querySelector(`.status-message`);n.hidden=!1,n.textContent=`Loading GitHub data…`,e(t).then(e=>{e?n.hidden=!0:n.textContent=`Could not load GitHub data.`})}
