@@ -186,7 +186,7 @@ async function fetchGithubCommits(owner, repo, since) {
   return all
 }
 
-async function fetchRecentGithubCommits(owner, repo, perPage = 6) {
+export async function fetchRecentGithubCommits(owner, repo, perPage = 6) {
   const data = await fetchGithubJsonCached(
     `https://api.github.com/repos/${owner}/${repo}/commits?per_page=${perPage}`,
     `${owner}/${repo}:recent-commits:${perPage}`

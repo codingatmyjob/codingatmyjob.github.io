@@ -2,17 +2,6 @@ import { readTimesByPath } from './readTimes'
 import { getUpdatedDate } from './articleDates'
 
 const baseArticlesData = [
-  // {
-  //   id: 'studying-for-dp-800-part-1',
-  //   path: 'articles/studying-for-dp-800-part-1',
-  //   publishedAt: '2026-08-07',
-  //   date: 'August 07, 2026',
-  //   title: 'Microsoft DP-800: Part 1',
-  //   description: 'Kicking off a DP-800 study series with the overarching plan, and mini-project ideas.',
-  //   tags: ['Cert', 'AI', 'Databases', 'SQL'],
-  //   imageSrc: 'images/cover/microsoft-certified-associate-badge.svg',
-  //   imageAlt: 'Studying for Microsoft DP-800: Part 1'
-  // },
   {
     id: 'how-fit-am-i',
     path: 'articles/how-fit-am-i',

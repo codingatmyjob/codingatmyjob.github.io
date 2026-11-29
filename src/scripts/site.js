@@ -4,9 +4,23 @@ const sidebar = document.querySelector('.sidebar')
 const sidebarContent = document.querySelector('.sidebar-content')
 const sidebarOverlay = document.querySelector('.sidebar-overlay')
 const sidebarClose = document.querySelector('.sidebar-close-toggle')
-const sidebarTitle = document.querySelector('.sidebar-header-title')
 const themeToggle = document.querySelector('.theme-toggle')
 const scrollTopButton = document.getElementById('scroll-top')
+
+const loadLatestCommit = async () => {
+  const link = sidebar?.querySelector('.sidebar-update-link')
+  if (!link) return
+
+  const { fetchRecentGithubCommits } = await import('./status-hub.js')
+  const [commit] = await fetchRecentGithubCommits('codingatmyjob', 'codingatmyjob.github.io', 1)
+  if (!/^[a-f0-9]{40}$/i.test(commit?.sha ?? '')) {
+    console.warn('Latest GitHub commit unavailable; linking to commit history instead.')
+    return
+  }
+
+  link.href = new URL(`../commit/${commit.sha}`, link.href).href
+  link.textContent = commit.sha.slice(0, 7)
+}
 
 const setMenuOpen = (open) => {
   if (!menuToggle || !sidebarContent || !sidebarOverlay) return
@@ -16,7 +30,6 @@ const setMenuOpen = (open) => {
   sidebarContent.classList.toggle('sidebar-open', open)
   sidebarOverlay.classList.toggle('sidebar-open', open)
   sidebar.style.pointerEvents = open ? 'auto' : 'none'
-  if (sidebarTitle) sidebarTitle.hidden = !open
   if (!window.matchMedia('(pointer: coarse)').matches) {
     if (open) sidebarClose?.focus()
     else menuToggle.focus()
@@ -24,6 +37,9 @@ const setMenuOpen = (open) => {
 }
 
 if (menuToggle) {
+  menuToggle.addEventListener('click', () => {
+    loadLatestCommit().catch((error) => console.warn('Could not load the latest GitHub commit:', error))
+  }, { once: true })
   menuToggle.addEventListener('click', () => {
     setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true')
   })
