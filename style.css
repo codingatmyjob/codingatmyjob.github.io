@@ -250,7 +250,7 @@ aside.sidebar {
 .sidebar-section-label {
   display: block;
   font-size: var(--control-label-size);
-  font-weight: var(--control-label-weight);
+  font-weight: 400;
   color: color-mix(in srgb, var(--text-primary) 65%, transparent);
   padding: 2px 16px;
   margin-top: 0;
@@ -292,7 +292,7 @@ aside.sidebar {
 }
 
 .sidebar-bottom .sidebar-divider {
-  margin: 0 0 20px 0;
+  margin: 0 0 12px 0;
 }
 
 .sidebar-bottom .sidebar-section-label:last-child {

@@ -19,7 +19,7 @@ const buildDate = new Date(import.meta.env.VITE_BUILD_TIME ?? Date.now())
 const buildTime = buildDate.toISOString()
 const modified = [
   new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' }).format(buildDate),
-  `${buildDate.getUTCDate()}.`,
+  `${buildDate.getUTCDate()},`,
   buildDate.getUTCFullYear(),
   `${buildTime.slice(11, 16)}Z`
 ].join(' ')
