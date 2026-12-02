@@ -12,6 +12,7 @@ if (config && grid) {
   const searchInput = document.getElementById('article-search')
   const searchSpinner = document.querySelector('.search-spinner')
   const searchClear = document.querySelector('.search-clear')
+  const searchSuggestions = document.getElementById('article-search-suggestions')
   const sortToggle = document.getElementById('sort-toggle')
   const sortDropdown = document.querySelector('.sort-dropdown')
   const sortOptions = new Map(Array.from(sortDropdown.querySelectorAll('[data-sort]'), (button) => [button.dataset.sort, button]))
@@ -41,6 +42,8 @@ if (config && grid) {
       : 'all'
   let currentPage = 1
   let searchTimer = null
+  let suggestOnRender = false
+  let activeSuggestion = -1
   let renderId = 0
   let voteCounts
 
@@ -190,7 +193,31 @@ if (config && grid) {
     })
   }
 
-  const render = async () => {
+  const closeSuggestions = () => {
+    suggestOnRender = false
+    activeSuggestion = -1
+    searchSuggestions.hidden = true
+    searchInput.setAttribute('aria-expanded', 'false')
+    searchInput.removeAttribute('aria-activedescendant')
+  }
+
+  const showSuggestions = (articles, term) => {
+    closeSuggestions()
+    if (term.length < 2 || document.activeElement !== searchInput) return
+    const titles = [...new Set(articles.map((article) => article.title))]
+      .map((title) => ({ title, index: normalize(title).indexOf(term) }))
+      .filter(({ index }) => index >= 0)
+      .sort((a, b) => a.index - b.index)
+      .slice(0, 6)
+    if (!titles.length) return
+    searchSuggestions.innerHTML = titles.map(({ title }, index) =>
+      `<div id="article-search-option-${index}" role="option" aria-selected="false">${escapeHtml(title)}</div>`
+    ).join('')
+    searchSuggestions.hidden = false
+    searchInput.setAttribute('aria-expanded', 'true')
+  }
+
+  const render = async (suggest = false) => {
     const requestId = ++renderId
     const term = normalize(query.trim())
     if (showcase) showcase.hidden = Boolean(term || selectedTags.length || sortOrder !== 'newest' || catalog !== 'all')
@@ -201,17 +228,18 @@ if (config && grid) {
     filtered = filtered.filter((article) =>
       selectedTags.every((tag) => article.tags.some((articleTag) => articleTag.toLowerCase() === tag.toLowerCase()))
     )
+    if (suggest) showSuggestions(filtered, term)
 
     if (term) {
       const content = await Promise.all(filtered.map(getSearchContent))
       if (requestId !== renderId) return
       filtered = filtered.filter((article, index) => {
         const searchable = content[index]
-        if (!searchable) return normalize(article.title).includes(term) || (article.tags || []).some((tag) => normalize(tag).includes(term))
-        return searchable.title.includes(term) ||
-          article.tags.some((tag) => normalize(tag).includes(term)) ||
-          searchable.tags.some((tag) => tag.includes(term)) ||
-          searchable.content.includes(term)
+        return normalize(article.title).includes(term) ||
+          (article.tags || []).some((tag) => normalize(tag).includes(term)) ||
+          (searchable && (searchable.title.includes(term) ||
+            searchable.tags.some((tag) => tag.includes(term)) ||
+            searchable.content.includes(term)))
       })
     }
 
@@ -325,24 +353,71 @@ if (config && grid) {
   render()
   if (config.dataset.votesApi) loadVoteCounts()
 
-  searchInput.addEventListener('input', () => {
+  const handleSearchInput = (event) => {
+    if (event.isComposing) return
+    closeSuggestions()
     query = searchInput.value
     currentPage = 1
     searchClear.hidden = !query
     searchSpinner.hidden = !query.trim()
     window.clearTimeout(searchTimer)
+    renderId++
     if (!query.trim()) {
       render()
       setUrl()
       return
     }
+    suggestOnRender = true
     searchTimer = window.setTimeout(() => {
       setUrl()
-      render().finally(() => { searchSpinner.hidden = true })
+      render(suggestOnRender)
     }, 500)
+  }
+
+  const chooseSuggestion = (option) => {
+    window.clearTimeout(searchTimer)
+    closeSuggestions()
+    query = searchInput.value = option.textContent
+    currentPage = 1
+    setUrl()
+    render()
+    searchInput.focus()
+  }
+
+  searchInput.addEventListener('input', handleSearchInput)
+  searchInput.addEventListener('compositionend', handleSearchInput)
+  searchInput.addEventListener('blur', closeSuggestions)
+  searchInput.addEventListener('keydown', (event) => {
+    if (event.isComposing || searchSuggestions.hidden) return
+    if (event.key === 'Enter' && activeSuggestion !== -1) {
+      event.preventDefault()
+      chooseSuggestion(searchSuggestions.children[activeSuggestion])
+    } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault()
+      const { children } = searchSuggestions
+      children[activeSuggestion]?.setAttribute('aria-selected', 'false')
+      const step = event.key === 'ArrowDown' ? 1 : -1
+      activeSuggestion = activeSuggestion === -1 && step === -1
+        ? children.length - 1
+        : (activeSuggestion + step + children.length) % children.length
+      const option = children[activeSuggestion]
+      option.setAttribute('aria-selected', 'true')
+      searchInput.setAttribute('aria-activedescendant', option.id)
+      option.scrollIntoView({ block: 'nearest' })
+    }
+  })
+
+  searchSuggestions.addEventListener('mousedown', (event) => {
+    if (event.target.closest('[role="option"]')) event.preventDefault()
+  })
+  searchSuggestions.addEventListener('click', (event) => {
+    const option = event.target.closest('[role="option"]')
+    if (option) chooseSuggestion(option)
   })
 
   searchClear.addEventListener('click', () => {
+    window.clearTimeout(searchTimer)
+    closeSuggestions()
     searchInput.value = ''
     query = ''
     currentPage = 1
@@ -409,7 +484,9 @@ if (config && grid) {
   })
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
+    if (event.key === 'Escape' && !event.isComposing) {
+      if (document.activeElement === searchInput && !searchSuggestions.hidden) event.preventDefault()
+      closeSuggestions()
       sortDropdown.hidden = true
       filterPanel.hidden = true
       sortToggle.setAttribute('aria-expanded', 'false')

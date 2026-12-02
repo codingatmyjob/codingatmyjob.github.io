@@ -6,13 +6,13 @@
 
   if (background) {
     const update = () => {
-      const count = reducedMotion.matches ? 0 : Math.min(180, Math.floor(window.innerWidth / 8))
+      const count = reducedMotion.matches ? 0 : Math.min(60, Math.floor(window.innerWidth / 24))
       while (background.childElementCount > count) background.lastElementChild?.remove()
 
       const bits = document.createDocumentFragment()
       for (let i = background.childElementCount; i < count; i++) {
         const bit = document.createElement('span')
-        const duration = 6 + Math.random() * 12
+        const duration = 12 + Math.random() * 24
         bit.textContent = Math.random() < 0.5 ? '0' : '1'
         bit.style.left = `${Math.random() * 100}%`
         bit.style.fontSize = `${9 + Math.random() * 23}px`

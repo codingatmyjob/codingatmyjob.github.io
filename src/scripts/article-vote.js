@@ -16,9 +16,8 @@ if (related) {
 
 const button = document.querySelector('[data-article-vote]')
 const tally = button?.querySelector('.article-vote-count')
-const message = document.querySelector('.article-vote-message')
 
-if (button && tally && message) {
+if (button && tally) {
   const slug = decodeURIComponent(button.dataset.slug)
   const endpoint = new URL(button.dataset.apiUrl)
   endpoint.searchParams.set('slug', slug)
@@ -61,9 +60,6 @@ if (button && tally && message) {
     if (!submitted) showCount(count)
   }).catch((error) => {
     console.warn('Could not load helpful votes:', error)
-    if (!message.textContent && button.getAttribute('aria-disabled') !== 'true') {
-      message.textContent = 'Vote count unavailable.'
-    }
   })
 
   button.addEventListener('click', async () => {
@@ -74,12 +70,10 @@ if (button && tally && message) {
       localStorage.setItem(storageKey, voterId)
     } catch (error) {
       console.warn('Could not save the local voter ID:', error)
-      message.textContent = 'Voting needs browser storage.'
       return
     }
 
     button.setAttribute('aria-disabled', 'true')
-    message.textContent = ''
     try {
       const count = await requestCount({ method: 'POST', headers: { 'X-Voter-Id': voterId } })
       submitted = true
@@ -92,7 +86,6 @@ if (button && tally && message) {
       }
     } catch (error) {
       console.warn('Could not save the helpful vote:', error)
-      message.textContent = error instanceof Error ? error.message : 'Voting is unavailable right now.'
       button.removeAttribute('aria-disabled')
     }
   })

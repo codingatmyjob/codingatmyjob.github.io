@@ -4,6 +4,7 @@ import SiteLayout from '../../layouts/SiteLayout.astro'
 import { getSiteUrl } from '../../siteUrls.js'
 import {
   addBaseToRootPaths,
+  addPageToolbar,
   extractBodyScripts,
   extractHeadStyles,
   extractJsonLd,
@@ -41,7 +42,10 @@ const pageMeta = metaByPage[page] || {
 }
 const canonical = getSiteUrl(`sidebar/${page}/`)
 const rawMain = extractMainHtml(rawHtml)
-const mainHtml = addBaseToRootPaths(removeScripts(rawMain), basePath)
+const isStatusHub = page === 'status-hub'
+const mainHtml = addPageToolbar(addBaseToRootPaths(removeScripts(rawMain), basePath), {
+  basePath, title: pageMeta.title, description: pageMeta.description, canonical, besideHeading: isStatusHub
+})
 const scriptsHtml = extractBodyScripts(rawHtml).map((script) => addBaseToRootPaths(script, basePath)).join('\n')
 const headStyles = extractHeadStyles(rawHtml)
 const jsonLd = extractJsonLd(rawHtml)
@@ -52,11 +56,11 @@ const jsonLd = extractJsonLd(rawHtml)
   description={pageMeta.description}
   canonical={canonical}
   type={pageMeta.type}
-  bodyClass="article-open"
+  bodyClass={isStatusHub ? 'article-open article-page status-hub-page' : 'article-open article-page'}
 >
   {headStyles.map((css) => <style is:inline set:html={css}></style>)}
   {jsonLd.map((json) => <script slot="head" type="application/ld+json" set:html={json}></script>)}
-  <div id="article-view" class:list={{ 'status-hub-view': page === 'status-hub' }}>
+  <div id="article-view">
     <div class="article-frame">
       <div set:html={mainHtml}></div>
       <div class="article-runtime-scripts" set:html={scriptsHtml}></div>

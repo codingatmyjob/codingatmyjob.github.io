@@ -36,7 +36,6 @@
             box-sizing: border-box;
             padding: 9px 13px;
             border: 1px solid #555;
-            border-radius: 3px !important;
             background: #111;
             color: rgba(255, 255, 255, 0.85);
             font-family: inherit;
@@ -66,48 +65,11 @@
         }
         .fitness-dropdown-wrap .sort-dropdown {
             box-sizing: border-box;
-            top: calc(100% + 3px);
             width: 100%;
             min-width: 0;
-            padding: 0;
-            background: #111;
-            border-color: #555;
-            border-radius: 3px !important;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.7);
         }
         .fitness-dropdown-wrap .sort-options-list {
             gap: 0;
-        }
-        .fitness-dropdown-wrap .sort-option {
-            padding: 7px 13px;
-            border-bottom: 1px solid #555;
-            border-radius: 0 !important;
-            color: rgba(255, 255, 255, 0.85);
-            font-size: 0.88rem;
-        }
-        .fitness-dropdown-wrap .sort-option:last-child {
-            border-bottom: 0;
-        }
-        .fitness-dropdown-wrap .sort-option:hover {
-            background: rgba(128, 128, 128, 0.2);
-            outline: 2px solid #fff;
-            outline-offset: -2px;
-        }
-        [data-theme="light"] .fitness-dropdown-wrap .sort-dropdown {
-            background: #f0f0f0;
-            border-color: #999;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-        }
-        [data-theme="light"] .fitness-dropdown-wrap .sort-option {
-            color: #222;
-            border-bottom-color: #999;
-        }
-        .fitness-dropdown-wrap .sort-option.active {
-            background: var(--accent);
-            color: var(--bg-primary);
-        }
-        [data-theme="light"] .fitness-dropdown-wrap .sort-option:hover {
-            outline-color: #333;
         }
         .fitness-lookup-form > .fitness-submit {
             grid-column: 1 / 2;

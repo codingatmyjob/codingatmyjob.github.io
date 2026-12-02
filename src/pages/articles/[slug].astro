@@ -7,6 +7,7 @@ import { readTimesByPath } from '../../data/readTimes.js'
 import { getSiteUrl } from '../../siteUrls.js'
 import {
   addBaseToRootPaths,
+  addPageToolbar,
   extractBodyScripts,
   extractHeadStyles,
   extractJsonLd,
@@ -49,14 +50,9 @@ const repoUrl = article?.repoUrl
 const voteButton = article && endpoint
   ? `<button type="button" class="article-share-btn article-vote-btn" data-article-vote data-api-url="${endpoint.href}" data-slug="${encodeURIComponent(slug)}" aria-label="Upvote article" title="Upvote article" aria-pressed="false" hidden><svg class="article-share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10H3v11h4zM7 10l5-7a3 3 0 0 1 2 4l-1 3h6a2 2 0 0 1 2 2.4l-1.3 7a2 2 0 0 1-2 1.6H7"></path></svg><span class="article-vote-count" aria-hidden="true" hidden></span></button>`
   : ''
-const returnLink = `<a class="article-home-btn" data-catalog-return="${basePath}" hidden><span class="article-home-btn-icon" aria-hidden="true">&larr;</span><span data-catalog-return-label></span></a>`
-const homeLink = `<a class="article-home-btn article-home-link" href="${basePath}" aria-label="Home" title="Home"><svg class="article-share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><path d="M9 21v-7h6v7"></path></svg></a>`
-const shareNav = `<div class="article-home-nav">${returnLink}<div class="article-nav-actions">${voteButton}${homeLink}<button type="button" class="article-share-btn" aria-label="Share article" data-share-title="${title.replace(/"/g, '&quot;')}" data-share-description="${description.replace(/"/g, '&quot;')}" data-share-url="${canonical}"><svg class="article-share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span class="article-share-btn-text">Share</span></button></div></div>`
-const mainHtml = addBaseToRootPaths(removeScripts(rawMain), basePath)
-  .replace(/<main\b[^>]*>/i, (openingTag) => `${openingTag}${shareNav}`)
-  .replace(/<\/h1>/i, (match) => voteButton
-    ? `${match}<p class="article-vote-message" role="status"></p>`
-    : match)
+const mainHtml = addPageToolbar(addBaseToRootPaths(removeScripts(rawMain), basePath), {
+  basePath, title, description, canonical, article: true, voteButton
+})
   .replace(/(<div class="meta">\s*<time\b[^>]*>[^<]*<\/time>)/i, (metadata) =>
       `${metadata}${readTime ? `<span class="article-byline-separator" aria-hidden="true"> &#183; </span><span class="article-byline-time">${readTime} read</span>` : ''}${article?.updatedDate ? `<span class="article-updated-note">Updated: ${article.updatedDate}</span>` : ''}`)
   .replace(/(<div class="tags">[\s\S]*?)(<\/div>)/i, (match, tags, closing) =>
