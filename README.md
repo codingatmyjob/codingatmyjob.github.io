@@ -17,6 +17,7 @@ Open [localhost:4321](http://localhost:4321). Run `npm run lint` and `npm test` 
 
 - See [Publishing an article manually](./PUBLISHING-ARTICLES.md) for the HTML template, catalog metadata, asset locations, and publishing checklist.
 - Edit homepage highlights in [index.astro](./src/pages/index.astro), the intro in [PortfolioIntro.astro](./src/components/PortfolioIntro.astro), and sidebar pages in [public/sidebar](./public/sidebar/).
+- Homepage article graph previews use the center color of the article cover background, a contrasting border, and stay within the viewport.
 - The homepage, catalogs, articles, and About Me share the same content width. Status Hub spans the available viewport width with the same side insets and places Home and Share alongside its title. All use the same gap below the header.
 - Catalog search suggests matching titles after a short pause. Selecting a suggestion fills the search field and filters the catalog without opening the article.
 - Custom dropdowns in the catalog and article demos open flush against their button or search field and share the same border styling.

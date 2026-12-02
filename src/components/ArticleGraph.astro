@@ -92,6 +92,7 @@ const edges = nodes.flatMap((from, i) => nodes.slice(i + 1)
   const graph = document.querySelector<HTMLElement>('[data-article-graph]')
 
   if (graph) {
+    const header = document.querySelector('.site-header')
     const nodes = [...graph.querySelectorAll<SVGAElement>('[data-graph-node]')]
     const edges = [...graph.querySelectorAll<SVGGElement>('[data-edge-from]')]
     const previews = [...graph.querySelectorAll<HTMLElement>('[data-graph-preview]')]
@@ -105,17 +106,26 @@ const edges = nodes.flatMap((from, i) => nodes.slice(i + 1)
 
       const frame = graph.getBoundingClientRect()
       const point = dot.getBoundingClientRect()
-      const { width, height } = preview.getBoundingClientRect()
-      const x = (point.left + point.right) / 2 - frame.left
+      const { clientWidth, clientHeight } = document.documentElement
+      const inset = 8
       const gap = 5
+      const headerBottom = header?.getBoundingClientRect().bottom ?? 0
+      const minTop = headerBottom < clientHeight - inset * 2 ? Math.max(0, headerBottom) + inset : inset
+      preview.style.maxHeight = `${clientHeight - minTop - inset}px`
+      const { width, height } = preview.getBoundingClientRect()
+      const x = (point.left + point.right - width) / 2
+      const graphLeft = Math.max(frame.left, Math.min(x, frame.right - width))
+      const left = Math.max(inset, Math.min(graphLeft, clientWidth - width - inset))
       const above = point.top - height - gap
       const below = point.bottom + gap
-      const fitsAbove = above >= gap
-      const fitsBelow = below + height <= window.innerHeight - gap
+      const maxTop = clientHeight - height - inset
+      const fitsAbove = above >= minTop
+      const fitsBelow = below <= maxTop
       const preferAbove = point.top + point.height / 2 < frame.top + frame.height / 2
-      const top = fitsAbove && (preferAbove || !fitsBelow) ? above : below
+      const useAbove = fitsAbove ? preferAbove || !fitsBelow : !fitsBelow && point.top - minTop > clientHeight - point.bottom
+      const top = Math.max(minTop, Math.min(useAbove ? above : below, maxTop))
 
-      preview.style.left = `${Math.max(0, Math.min(x - width / 2, frame.width - width))}px`
+      preview.style.left = `${left - frame.left}px`
       preview.style.top = `${top - frame.top}px`
     }
 
@@ -145,6 +155,7 @@ const edges = nodes.flatMap((from, i) => nodes.slice(i + 1)
     }
 
     window.addEventListener('resize', positionPreview)
+    window.addEventListener('scroll', positionPreview, { passive: true })
 
     for (const node of nodes) {
       const slug = node.dataset.graphNode
