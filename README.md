@@ -17,13 +17,6 @@ Open [localhost:4321](http://localhost:4321). Run `npm run lint` and `npm test` 
 
 - See [Publishing an article manually](./PUBLISHING-ARTICLES.md) for the HTML template, catalog metadata, asset locations, and publishing checklist.
 - Edit homepage highlights in [index.astro](./src/pages/index.astro), the intro in [PortfolioIntro.astro](./src/components/PortfolioIntro.astro), and sidebar pages in [public/sidebar](./public/sidebar/).
-- Homepage article graph previews use the center color of the article cover background, a contrasting border, and stay within the viewport.
-- The homepage, catalogs, articles, and About Me share the same content width. Status Hub spans the available viewport width with the same side insets and places Home and Share alongside its title. All use the same gap below the header.
-- Catalog search suggests matching titles after a short pause. Selecting a suggestion fills the search field and filters the catalog without opening the article.
-- Custom dropdowns in the catalog and article demos open flush against their button or search field and share the same border styling.
-- Browser-tab, Apple touch, and Android install icons switch to light or dark assets according to `prefers-color-scheme`, independently of the site theme toggle. A custom browser toolbar theme may not change that preference. Home-screen icons may remain on the variant selected when the site was installed; launchers do not consistently refresh installed icons when the system theme changes.
-- Dark mode uses a deep navy background. Light mode pairs a cool blue page gradient with warm off-white article cards and a neutral intro panel. Homepage accent labels use muted blue in light mode and the logo orange in dark mode. A sparse layer of slowly falling digits is hidden when reduced motion is enabled.
-- Article fields and dropdowns use the catalog control bar's field background colors. Catalog and article controls use shared hover and selection styles with theme-specific colors. Article header buttons are transparent at rest. The back-to-top button keeps its hover color without lifting when reduced motion is enabled.
 
 ## Deploying
 

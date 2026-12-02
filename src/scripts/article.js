@@ -136,7 +136,7 @@ if (catalogReturnLink && document.referrer) {
     const catalogTitles = { all: 'All Articles', certs: 'Certifications', demos: 'Demos', htb: 'HTB Writeups' }
     if (catalog) {
       catalogReturnLink.href = `${referrer.pathname}${referrer.search}`
-      label.textContent = `Back to ${catalogTitles[catalog]}`
+      label.textContent = catalogTitles[catalog]
       catalogReturnLink.hidden = false
     }
   }

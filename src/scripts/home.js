@@ -10,7 +10,7 @@ if (config && grid) {
   const articles = JSON.parse(config.dataset.articles || '[]')
   const basePath = config.dataset.base || '/'
   const searchInput = document.getElementById('article-search')
-  const searchSpinner = document.querySelector('.search-spinner')
+  const searchThrobber = document.querySelector('.search-throbber')
   const searchClear = document.querySelector('.search-clear')
   const searchSuggestions = document.getElementById('article-search-suggestions')
   const sortToggle = document.getElementById('sort-toggle')
@@ -221,7 +221,7 @@ if (config && grid) {
     const requestId = ++renderId
     const term = normalize(query.trim())
     if (showcase) showcase.hidden = Boolean(term || selectedTags.length || sortOrder !== 'newest' || catalog !== 'all')
-    searchSpinner.hidden = !term
+    searchThrobber.hidden = !term
     const catalogTags = { certs: 'Cert', demos: 'Demo', htb: 'HTB' }
     const catalogTag = catalogTags[catalog]
     let filtered = articles.filter((article) => !catalogTag || article.tags.includes(catalogTag))
@@ -298,7 +298,7 @@ if (config && grid) {
         (label === 'First page' || label === 'Previous page') ? currentPage === 1 :
           (label === 'Next page' || label === 'Last page') ? currentPage === totalPages : false
     })
-    searchSpinner.hidden = true
+    searchThrobber.hidden = true
     searchClear.hidden = !query
   }
 
@@ -359,7 +359,7 @@ if (config && grid) {
     query = searchInput.value
     currentPage = 1
     searchClear.hidden = !query
-    searchSpinner.hidden = !query.trim()
+    searchThrobber.hidden = !query.trim()
     window.clearTimeout(searchTimer)
     renderId++
     if (!query.trim()) {
@@ -421,7 +421,7 @@ if (config && grid) {
     searchInput.value = ''
     query = ''
     currentPage = 1
-    searchSpinner.hidden = true
+    searchThrobber.hidden = true
     searchClear.hidden = true
     setUrl()
     render()

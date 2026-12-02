@@ -24,7 +24,7 @@ Use [this existing article](./public/articles/new-http-query-method.html) as a t
 </main>
 ```
 
-The [shared article route](./src/pages/articles/%5Bslug%5D.astro) wraps `<main>` in the site layout and adds a Home icon beside Share and related articles. It shows a Back to Catalog link only when the browser identifies a catalog page as the referrer. The route also picks up article-specific `<style>` blocks from `<head>` and scripts from `<body>`. Use `<pre><code class="language-js">...</code></pre>` for highlighted code, changing the language as needed.
+The [shared article route](./src/pages/articles/%5Bslug%5D.astro) wraps `<main>` in the site layout and adds a Home icon beside Share and related articles. It shows a return link labeled with the catalog name only when the browser identifies a catalog page as the referrer. The route also picks up article-specific `<style>` blocks from `<head>` and scripts from `<body>`. Use `<pre><code class="language-js">...</code></pre>` for highlighted code, changing the language as needed.
 
 ## 2. Add assets and catalog metadata
 
