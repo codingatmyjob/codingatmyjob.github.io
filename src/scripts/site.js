@@ -92,7 +92,6 @@ if (themeToggle && !storedTheme && window.matchMedia) {
 }
 
 if (scrollTopButton) {
-  const safeRight = 'max(20px, env(safe-area-inset-right, 0px))'
   const footer = document.querySelector('.site-footer')
   const updateScrollTop = () => {
     const articleContainer = document.querySelector('.article-container')
@@ -103,14 +102,11 @@ if (scrollTopButton) {
       const desiredLeft = Math.round(rect.right + 30)
       if (desiredLeft + (scrollTopButton.offsetWidth || 44) > window.innerWidth - 8) {
         scrollTopButton.style.removeProperty('--scroll-left')
-        scrollTopButton.style.setProperty('--scroll-right', safeRight)
       } else {
         scrollTopButton.style.setProperty('--scroll-left', `${desiredLeft}px`)
-        scrollTopButton.style.removeProperty('--scroll-right')
       }
     } else {
       scrollTopButton.style.removeProperty('--scroll-left')
-      scrollTopButton.style.setProperty('--scroll-right', safeRight)
     }
     const scrollPosition = Math.max(window.scrollY, document.documentElement.scrollTop, document.body.scrollTop)
     const isVisible = scrollPosition > 200
@@ -167,43 +163,50 @@ document.querySelectorAll('.article-share-btn[data-share-url]').forEach((button)
 
 document.querySelectorAll('.related-carousel').forEach((carousel) => {
   const track = carousel.querySelector('.related-carousel-track')
+  const counter = carousel.querySelector('.related-carousel-page')
   const left = carousel.querySelector('.related-carousel-arrow-left')
   const right = carousel.querySelector('.related-carousel-arrow-right')
-  const firstCard = track?.querySelector('.related-carousel-card')
-  if (!track) return
+  if (!track || !counter || !left || !right) return
+
+  const cardCount = track.querySelectorAll('.related-carousel-card').length
+  let pageCount = 1
+  let pageStep = 1
+  const currentPage = () => Math.min(pageCount - 1, Math.max(0, Math.round(track.scrollLeft / pageStep)))
 
   const update = () => {
-    const max = track.scrollWidth - track.clientWidth
-    const canLeft = track.scrollLeft > 2
-    const canRight = max - track.scrollLeft > 2
-    carousel.classList.toggle('has-overflow', canLeft || canRight)
-    if ((canLeft || canRight) && firstCard) {
-      const card = firstCard.getBoundingClientRect()
-      const carouselTop = carousel.getBoundingClientRect().top + carousel.clientTop
-      carousel.style.setProperty('--related-arrow-center', `${card.top + card.height / 2 - carouselTop}px`)
-    }
-    if (left) left.hidden = !canLeft
-    if (right) right.hidden = !canRight
+    const page = currentPage()
+    const label = `Page ${page + 1} of ${pageCount}`
+    if (counter.textContent !== label) counter.textContent = label
+    left.setAttribute('aria-disabled', String(page === 0))
+    right.setAttribute('aria-disabled', String(page === pageCount - 1))
   }
 
-  const scrollByCard = (direction) => {
-    const cards = Array.from(track.querySelectorAll('.related-carousel-card'))
-    const trackEdge = track.getBoundingClientRect().left
-    const offsets = cards.map((card) => Math.round(card.getBoundingClientRect().left - trackEdge + track.scrollLeft))
-    const current = track.scrollLeft
-    const target = direction > 0
-      ? offsets.find((offset) => offset > current + 4) ?? track.scrollWidth - track.clientWidth
-      : offsets.filter((offset) => offset < current - 4).pop() ?? 0
-    track.scrollTo({ left: target, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  const measure = () => {
+    const style = getComputedStyle(track)
+    const cardsPerPage = Number(style.getPropertyValue('--related-cards-per-page'))
+    pageCount = Math.ceil(cardCount / cardsPerPage)
+    left.hidden = right.hidden = counter.hidden = pageCount <= 1
+    // Keep a short last page from scrolling back into the previous page.
+    const emptySlots = pageCount > 1 ? pageCount * cardsPerPage - cardCount : 0
+    track.style.setProperty('--related-empty-slots', String(emptySlots))
+    track.toggleAttribute('data-short-page', emptySlots > 0)
+    pageStep = track.getBoundingClientRect().width + parseFloat(style.columnGap)
+    update()
   }
 
-  left?.addEventListener('click', () => scrollByCard(-1))
-  right?.addEventListener('click', () => scrollByCard(1))
+  const scrollByPage = (direction) => {
+    const target = currentPage() + direction
+    if (target < 0 || target >= pageCount) return
+    track.scrollTo({ left: target * pageStep, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+  }
+
+  left.addEventListener('click', () => scrollByPage(-1))
+  right.addEventListener('click', () => scrollByPage(1))
   track.addEventListener('scroll', update, { passive: true })
-  window.addEventListener('resize', update)
+  window.addEventListener('resize', measure)
   if (typeof ResizeObserver !== 'undefined') {
-    const observer = new ResizeObserver(update)
+    const observer = new ResizeObserver(measure)
     observer.observe(track)
   }
-  window.requestAnimationFrame(update)
+  window.requestAnimationFrame(measure)
 })

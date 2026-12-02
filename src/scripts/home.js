@@ -21,7 +21,9 @@ if (config && grid) {
   const filterCount = document.querySelector('.filter-count')
   const showcase = document.getElementById('portfolio-showcase')
   const gallery = document.getElementById('gallery')
-  const galleryCount = document.getElementById('gallery-count')
+  const galleryTitle = document.getElementById('gallery-title-text')
+  const catalogButtons = Array.from(document.querySelectorAll('.catalog-card[data-catalog]'))
+  const standaloneCatalog = config.dataset.catalog || ''
   const pagination = document.querySelector('.pagination-container')
   const pageCurrent = document.querySelector('.pagination-current')
   const pageTotal = document.querySelector('.pagination-total')
@@ -32,6 +34,11 @@ if (config && grid) {
   let selectedTags = [...new Set((params.get('tags') || '').split(',').filter(Boolean)
     .map((tag) => tag.toLowerCase() === 'claude code' ? 'Claude' : tag))]
   let sortOrder = sortOptions.has(params.get('sort')) ? params.get('sort') : 'newest'
+  let catalog = ['all', 'certs', 'demos', 'htb'].includes(standaloneCatalog)
+    ? standaloneCatalog
+    : catalogButtons.some((button) => button.dataset.catalog === params.get('catalog'))
+      ? params.get('catalog')
+      : 'all'
   let currentPage = 1
   let searchTimer = null
   let renderId = 0
@@ -105,8 +112,7 @@ if (config && grid) {
     return `<a class="article-card" href="${escapeHtml(routeFor(article.path))}" data-path="${escapeHtml(article.path)}">
       ${wide ? '' : `<div class="article-image">${imageMarkup}</div>`}
       <div class="article-content">
-        ${wide ? `<div class="article-index-heading">${title}${meta}</div>
-          <span class="article-index-arrow" aria-hidden="true">&#8599;</span>` : `${meta}${title}`}
+        ${wide ? `<div class="article-index-heading">${title}${meta}</div>` : `${meta}${title}`}
         <div class="article-description">${escapeHtml(article.description)}</div>
         ${tags.length ? `<div class="article-tags">${tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
       </div>
@@ -115,6 +121,10 @@ if (config && grid) {
 
   const setUrl = () => {
     const next = new URLSearchParams(window.location.search)
+    if (!standaloneCatalog) {
+      if (catalog !== 'all') next.set('catalog', catalog)
+      else next.delete('catalog')
+    }
     if (query.trim()) next.set('q', query.trim())
     else next.delete('q')
     if (selectedTags.length) next.set('tags', selectedTags.join(','))
@@ -183,9 +193,12 @@ if (config && grid) {
   const render = async () => {
     const requestId = ++renderId
     const term = normalize(query.trim())
-    if (showcase) showcase.hidden = Boolean(term || selectedTags.length || sortOrder !== 'newest')
+    if (showcase) showcase.hidden = Boolean(term || selectedTags.length || sortOrder !== 'newest' || catalog !== 'all')
     searchSpinner.hidden = !term
-    let filtered = articles.filter((article) =>
+    const catalogTags = { certs: 'Cert', demos: 'Demo', htb: 'HTB' }
+    const catalogTag = catalogTags[catalog]
+    let filtered = articles.filter((article) => !catalogTag || article.tags.includes(catalogTag))
+    filtered = filtered.filter((article) =>
       selectedTags.every((tag) => article.tags.some((articleTag) => articleTag.toLowerCase() === tag.toLowerCase()))
     )
 
@@ -223,10 +236,17 @@ if (config && grid) {
     ).join('')
     updateFilterState()
 
-    if (galleryCount) {
-      const count = `${filtered.length} ${filtered.length === 1 ? 'entry' : 'entries'}`
-      if (galleryCount.textContent !== count) galleryCount.textContent = count
+    const catalogTitles = {
+      all: 'All Articles',
+      certs: 'Certifications',
+      demos: 'Demos',
+      htb: 'HTB Writeups'
     }
+    catalogButtons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.catalog === catalog))
+    })
+    if (galleryTitle) galleryTitle.textContent = catalogTitles[catalog]
+
     const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize))
     currentPage = Math.min(currentPage, totalPages)
     const first = (currentPage - 1) * pageSize
@@ -284,6 +304,19 @@ if (config && grid) {
     })
     layoutControls.hidden = false
   }
+
+  catalogButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      if (catalog === button.dataset.catalog) return
+      catalog = button.dataset.catalog
+      selectedTags = []
+      currentPage = 1
+      filterPanel.hidden = true
+      setUrl()
+      render()
+      gallery?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  })
 
   searchInput.value = query
   updateSortLabel()
@@ -399,16 +432,16 @@ if (config && grid) {
   })
 
   pageButtons.forEach((button) => {
-    button.addEventListener('click', () => {
+    button.addEventListener('click', async () => {
       const label = button.getAttribute('aria-label')
       const totalPages = Number(pageTotal.textContent) || 1
       if (label === 'First page') currentPage = 1
       else if (label === 'Previous page') currentPage = Math.max(1, currentPage - 1)
       else if (label === 'Next page') currentPage = Math.min(totalPages, currentPage + 1)
       else if (label === 'Last page') currentPage = totalPages
-      render()
+      await render()
       gallery?.focus({ preventScroll: true })
-      gallery?.scrollIntoView()
+      window.scrollTo({ top: 0, behavior: 'instant' })
     })
   })
 }

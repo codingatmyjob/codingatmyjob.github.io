@@ -125,3 +125,19 @@ articleContainer?.querySelectorAll('article h2').forEach((heading) => {
     content.forEach((element) => { element.style.display = collapsed ? 'none' : '' })
   })
 })
+
+const catalogReturnLink = document.querySelector('[data-catalog-return]')
+if (catalogReturnLink && document.referrer) {
+  const referrer = new URL(document.referrer)
+  const homePath = catalogReturnLink.dataset.catalogReturn
+  const label = catalogReturnLink.querySelector('[data-catalog-return-label]')
+  if (referrer.origin === location.origin && homePath && label && referrer.pathname.startsWith(homePath)) {
+    const catalog = referrer.pathname.slice(homePath.length).match(/^catalog\/(all|certs|demos|htb)\/?$/)?.[1]
+    const catalogTitles = { all: 'All Articles', certs: 'Certifications', demos: 'Demos', htb: 'HTB Writeups' }
+    if (catalog) {
+      catalogReturnLink.href = `${referrer.pathname}${referrer.search}`
+      label.textContent = `Back to ${catalogTitles[catalog]}`
+      catalogReturnLink.hidden = false
+    }
+  }
+}

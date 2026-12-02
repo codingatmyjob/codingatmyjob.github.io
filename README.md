@@ -15,7 +15,7 @@ Open [localhost:4321](http://localhost:4321). Run `npm run lint` and `npm test` 
 
 ## Editing content
 
-- Keep unpublished articles in [drafts](./drafts/). To publish, move the HTML to [public/articles](./public/articles/) and add its entry to [articles.js](./src/data/articles.js).
+- See [Publishing an article manually](./PUBLISHING-ARTICLES.md) for the HTML template, catalog metadata, asset locations, and publishing checklist.
 - Edit homepage highlights in [index.astro](./src/pages/index.astro), the intro in [PortfolioIntro.astro](./src/components/PortfolioIntro.astro), and sidebar pages in [public/sidebar](./public/sidebar/).
 - Browser-tab, Apple touch, and Android install icons switch to light or dark assets according to `prefers-color-scheme`, independently of the site theme toggle. A custom browser toolbar theme may not change that preference. Home-screen icons may remain on the variant selected when the site was installed; launchers do not consistently refresh installed icons when the system theme changes.
 
