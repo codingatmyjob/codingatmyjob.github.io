@@ -30,6 +30,7 @@
         }
 
         .cruise-input {
+            display: block;
             width: 100%;
             padding: 9px 13px;
             font-size: 0.95rem;
@@ -62,54 +63,24 @@
 
         .cruise-dropdown {
             position: absolute;
-            top: calc(100% + 3px);
             left: 0;
             right: 0;
-            background: #111;
-            border: 1px solid #555;
-            border-radius: 3px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.7);
             max-height: 220px;
             overflow-y: auto;
             z-index: 100;
             display: none;
         }
 
-        [data-theme="light"] .cruise-dropdown {
-            background: #f0f0f0;
-            border-color: #999;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-        }
-
         .cruise-dropdown.active { display: block; }
 
         .cruise-item {
-            padding: 7px 13px;
             cursor: pointer;
-            font-size: 0.88rem;
-            color: rgba(255,255,255,0.85);
-            border-bottom: 1px solid #555;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 12px;
             transition: background 0.1s;
         }
-
-        [data-theme="light"] .cruise-item {
-            color: #222;
-            border-bottom-color: #999;
-        }
-
-        .cruise-item:last-child { border-bottom: none; }
-
-        .cruise-item:hover {
-            background: rgba(128,128,128,0.2);
-            outline: 2px solid #fff;
-            outline-offset: -2px;
-        }
-
-        [data-theme="light"] .cruise-item:hover { outline-color: #333; }
 
         .cruise-item .cruise-meta {
             color: var(--text-primary);

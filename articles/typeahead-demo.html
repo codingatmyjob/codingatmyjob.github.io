@@ -26,6 +26,7 @@
                 min-width: 0;
             }
             .typeahead-input {
+                display: block;
                 width: 100%;
                 padding: 9px 13px;
                 font-size: 0.95rem;
@@ -54,43 +55,21 @@
             }
             .typeahead-dropdown {
                 position: absolute;
-                top: calc(100% + 3px);
                 left: 0;
                 right: 0;
-                background: #111;
-                border: 1px solid #555;
-                border-radius: 3px;
-                box-shadow: 0 6px 20px rgba(0,0,0,0.7);
                 max-height: 200px;
                 overflow-y: auto;
                 z-index: 100;
                 display: none;
             }
-            [data-theme="light"] .typeahead-dropdown {
-                background: #f0f0f0;
-                border-color: #999;
-                box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-            }
             .typeahead-dropdown.active { display: block; }
             .typeahead-item {
-                padding: 7px 13px;
                 cursor: pointer;
-                font-size: 0.88rem;
-                color: rgba(255,255,255,0.85);
-                border-bottom: 1px solid #555;
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
                 transition: background 0.1s;
             }
-            [data-theme="light"] .typeahead-item { color: #222; border-bottom-color: #999; }
-            .typeahead-item:last-child { border-bottom: none; }
-            .typeahead-item:hover {
-                background: rgba(128,128,128,0.2);
-                outline: 2px solid #fff;
-                outline-offset: -2px;
-            }
-            [data-theme="light"] .typeahead-item:hover { outline-color: #333; }
             .typeahead-item .emp-id {
                 color: var(--text-primary);
                 font-size: 0.78rem;
