@@ -485,6 +485,7 @@
 
     const videoEl = document.getElementById('traffic-video')
     const canvasEl = document.getElementById('traffic-overlay')
+    const overlayFontFamily = getComputedStyle(canvasEl).fontFamily
 
     const loadProjectBtn = document.getElementById('load-traffic-btn')
     const actionsEl = document.getElementById('traffic-actions')
@@ -756,7 +757,7 @@
         ctx.fillStyle = 'rgba(0, 0, 0, 0.45)'
         ctx.strokeRect(drawX, drawY, drawW, drawH)
 
-        ctx.font = `600 ${labelFontSize}px "Courier New", monospace`
+        ctx.font = `600 ${labelFontSize}px ${overlayFontFamily}`
         const textWidth = ctx.measureText(label).width + (labelHorizontalPadding * 2)
         const labelY = drawY > labelHeight + 4 ? drawY - labelHeight : drawY + 2
 

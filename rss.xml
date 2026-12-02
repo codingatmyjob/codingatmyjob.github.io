@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tangent</title>
+    <link>https://codingatmyjob.github.io/</link>
+    <atom:link href="https://codingatmyjob.github.io/rss.xml" rel="self" type="application/rss+xml" />
+    <description>Cybersecurity and data science projects, interactive demos, technical notes, and experiments on Tangent.</description>
+    <language>en-us</language>
+    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 GMT</lastBuildDate>
+    
+    <item>
+      <title>How I built a Related Articles Recommender</title>
+      <link>https://codingatmyjob.github.io/articles/how-i-built-a-related-articles-recommender/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-built-a-related-articles-recommender/</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Tangent&apos;s related articles recommender, algorithms, and implementation details.</description>
+      <category>Notes</category><category>Data Science</category><category>JavaScript</category>
+    </item>
+    <item>
+      <title>How I Built an Article Upvote System</title>
+      <link>https://codingatmyjob.github.io/articles/how-i-built-an-article-upvote-system/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-built-an-article-upvote-system/</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>An overview of Tangent’s upvote system, built with Cloudflare Workers and D1.</description>
+      <category>Notes</category><category>Cloudflare</category><category>SQL</category><category>JavaScript</category><category>API</category>
+    </item>
+    <item>
+      <title>How Fit Am I?</title>
+      <link>https://codingatmyjob.github.io/articles/how-fit-am-i/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-fit-am-i/</guid>
+      <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
+      <description>Explore your relative fitness with an interactive demo built on 800K+ race results.</description>
+      <category>Demo</category><category>Data Science</category><category>WebApp</category><category>Python</category>
+    </item>
+    <item>
+      <title>Prompt Injection Demo</title>
+      <link>https://codingatmyjob.github.io/articles/prompt-injection-demo/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/prompt-injection-demo/</guid>
+      <pubDate>Fri, 24 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Demo using Hugging Face to demonstrate a type of Direct Prompt Injection; System Prompt Extraction.</description>
+      <category>Demo</category><category>AI</category><category>Security</category>
+    </item>
+    <item>
+      <title>HTTP QUERY Method</title>
+      <link>https://codingatmyjob.github.io/articles/new-http-query-method/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/new-http-query-method/</guid>
+      <pubDate>Tue, 07 Jul 2026 00:00:00 GMT</pubDate>
+      <description>Exploring the newly standardized HTTP QUERY request method (RFC 10008), and how it differs from GET and POST.</description>
+      <category>Notes</category><category>HTTP</category><category>API</category>
+    </item>
+    <item>
+      <title>How I passed Microsoft Azure AI Fundamentals</title>
+      <link>https://codingatmyjob.github.io/articles/how-i-passed-azure-ai-fundamentals/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-passed-azure-ai-fundamentals/</guid>
+      <pubDate>Fri, 26 Jun 2026 00:00:00 GMT</pubDate>
+      <description>AI-900 review, study resources used, exam-day tips, and upcoming test changes.</description>
+      <category>Cert</category><category>AI</category>
+    </item>
+    <item>
+      <title>Traffic Object Detection with TensorFlow.js</title>
+      <link>https://codingatmyjob.github.io/articles/traffic-live-object-detection/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/traffic-live-object-detection/</guid>
+      <pubDate>Fri, 26 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Live traffic feed with client-side COCO-SSD detection.</description>
+      <category>Project</category><category>JavaScript</category><category>TensorFlow.js</category><category>Library</category>
+    </item>
+    <item>
+      <title>Using Prism.js to Style Code</title>
+      <link>https://codingatmyjob.github.io/articles/using-prismjs-to-style-code/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/using-prismjs-to-style-code/</guid>
+      <pubDate>Fri, 19 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Integrating Prism.js, language aliases, heuristic language detection, and toolbar.</description>
+      <category>Notes</category><category>JavaScript</category><category>Prism.js</category><category>Library</category>
+    </item>
+    <item>
+      <title>Use Claude Code for Free</title>
+      <link>https://codingatmyjob.github.io/articles/use-claude-code-for-free/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/use-claude-code-for-free/</guid>
+      <pubDate>Fri, 12 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Run Claude Code with free/local models. With tool-calling and context limits, is it doable?</description>
+      <category>Reference</category><category>Claude</category><category>AI</category><category>Windows</category>
+    </item>
+    <item>
+      <title>Discord Spotify Activity Tracker</title>
+      <link>https://codingatmyjob.github.io/articles/discord-spotify-activity-tracker/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/discord-spotify-activity-tracker/</guid>
+      <pubDate>Sat, 06 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Critique and rewrite of an old Discord bot command, writing it how I&apos;d do it today.</description>
+      <category>Project</category><category>Python</category><category>Discord</category><category>Spotify</category><category>Repo</category>
+    </item>
+    <item>
+      <title>Cruise Size Comparisons</title>
+      <link>https://codingatmyjob.github.io/articles/cruise-size-comparisons/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/cruise-size-comparisons/</guid>
+      <pubDate>Tue, 02 Jun 2026 00:00:00 GMT</pubDate>
+      <description>Compare ships interactively and see how their lengths stack up across a 64-entry dataset.</description>
+      <category>Project</category><category>JavaScript</category><category>WebApp</category><category>Data Science</category>
+    </item>
+    <item>
+      <title>How I Passed OCI Foundations Associate</title>
+      <link>https://codingatmyjob.github.io/articles/how-i-passed-oci-foundations-associate/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-passed-oci-foundations-associate/</guid>
+      <pubDate>Fri, 15 May 2026 00:00:00 GMT</pubDate>
+      <description>An OCI Foundations Associate review, and opinions on the Oracle course.</description>
+      <category>Cert</category><category>Cloud</category>
+    </item>
+    <item>
+      <title>Typeahead Demo</title>
+      <link>https://codingatmyjob.github.io/articles/typeahead-demo/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/typeahead-demo/</guid>
+      <pubDate>Tue, 05 May 2026 00:00:00 GMT</pubDate>
+      <description>An interactive typeahead/search suggestion demo with real-time data filtering and visual highlights.</description>
+      <category>Demo</category><category>JavaScript</category><category>WebApp</category>
+    </item>
+    <item>
+      <title>Playing in Traffic and Heatmaps</title>
+      <link>https://codingatmyjob.github.io/articles/playing-in-traffic-and-heatmaps/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/playing-in-traffic-and-heatmaps/</guid>
+      <pubDate>Sat, 02 May 2026 00:00:00 GMT</pubDate>
+      <description>Building a hex heatmap with Maps, TomTom, OpenStreetMap, and H3.</description>
+      <category>Project</category><category>JavaScript</category><category>WebApp</category><category>API</category><category>Maps</category>
+    </item>
+    <item>
+      <title>Creating a Pokemon Stock Bot</title>
+      <link>https://codingatmyjob.github.io/articles/creating-a-pokemon-stock-bot/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/creating-a-pokemon-stock-bot/</guid>
+      <pubDate>Fri, 01 May 2026 00:00:00 GMT</pubDate>
+      <description>How much work does a scalper put into stock checks for Pokemon products?</description>
+      <category>Project</category><category>Python</category><category>API</category><category>Discord</category><category>Automation</category><category>Repo</category>
+    </item>
+    <item>
+      <title>VirtualBox Home Lab Setup</title>
+      <link>https://codingatmyjob.github.io/articles/VirtualBox-Home-Lab-Setup/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/VirtualBox-Home-Lab-Setup/</guid>
+      <pubDate>Sat, 08 Nov 2025 00:00:00 GMT</pubDate>
+      <description>Building a home lab with VMs for hands-on penetration testing, exploit analysis, and traffic monitoring.</description>
+      <category>Project</category><category>VM</category><category>SIEM</category><category>Security</category><category>Networking</category>
+    </item>
+    <item>
+      <title>HTB Command Cheatsheet</title>
+      <link>https://codingatmyjob.github.io/articles/HTB-Command-Cheatsheet/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/HTB-Command-Cheatsheet/</guid>
+      <pubDate>Sun, 02 Nov 2025 00:00:00 GMT</pubDate>
+      <description>A regularly updated cheatsheet of essential commands and tools for CTFs and penetration testing.</description>
+      <category>Reference</category><category>HTB</category><category>Pentest</category>
+    </item>
+    <item>
+      <title>HTB Artificial Writeup</title>
+      <link>https://codingatmyjob.github.io/articles/HTB-Artificial-Writeup/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/HTB-Artificial-Writeup/</guid>
+      <pubDate>Mon, 27 Oct 2025 00:00:00 GMT</pubDate>
+      <description>A technical write up detailing steps taken pwn the Artificial HTB Machine.</description>
+      <category>Writeup</category><category>HTB</category><category>Machine</category>
+    </item>
+    <item>
+      <title>How I passed CompTIA Security+ SY0-701</title>
+      <link>https://codingatmyjob.github.io/articles/how-i-passed-security-plus/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-passed-security-plus/</guid>
+      <pubDate>Sun, 26 Oct 2025 00:00:00 GMT</pubDate>
+      <description>A Security+ review, glimpse into my study plan, resources used, and testing skills that helped me pass.</description>
+      <category>Cert</category><category>Security</category>
+    </item>
+    <item>
+      <title>How I passed CompTIA Network+ N10-009</title>
+      <link>https://codingatmyjob.github.io/articles/how-i-passed-network-plus/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-passed-network-plus/</guid>
+      <pubDate>Sun, 26 Oct 2025 00:00:00 GMT</pubDate>
+      <description>A Network+ review, including study resources used, and exam-day tips that helped me pass.</description>
+      <category>Cert</category><category>Networking</category>
+    </item>
+  </channel>
+</rss>
