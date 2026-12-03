@@ -1,5 +1,5 @@
 ---
-const { item, basePath = '/', priority = false, isFeatured = false, featureCaption = '', showCover = true } = Astro.props
+const { item, basePath = '/', priority = false, isFeatured = false, showCover = true } = Astro.props
 const href = `${basePath}articles/${item.path.replace(/^articles\//, '').replace(/\.html$/, '')}/`
 const previewGif = item.previewGif ? `${basePath}${item.previewGif}` : ''
 const imageSrc = item.imageSrc
@@ -31,7 +31,6 @@ const imageSrc = item.imageSrc
     )}
   </div>}
   <div class="article-content">
-    {featureCaption && <div class="profile-label feature-caption">{featureCaption}</div>}
     <div class="article-card-meta">
       <div class="article-card-byline">
         <span class="article-date">{item.date}</span>
@@ -39,7 +38,7 @@ const imageSrc = item.imageSrc
         {item.readingTime && <span class="reading-time">{item.readingTime} read</span>}
       </div>
     </div>
-    {isFeatured ? <h2 class="article-title">{item.title}</h2> : <div class="article-title">{item.title}</div>}
+    {isFeatured ? <h3 class="article-title">{item.title}</h3> : <div class="article-title">{item.title}</div>}
     <div class="article-description">{item.description}</div>
     <div class="article-tags">
       {item.tags.map((tag) => <span class="tag">{tag}</span>)}

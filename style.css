@@ -1981,7 +1981,6 @@ html[data-theme="light"] .footer-icon-dark {
   border-color: var(--portfolio-outline);
   box-shadow: var(--portfolio-shadow);
 }
-.feature-caption { margin-bottom: 10px; }
 .intro-copy h1 {
   margin: 8px 0 12px;
   font: 780 clamp(2.2rem, 5vw, 4rem)/1 var(--display-font);
@@ -2064,7 +2063,6 @@ html[data-theme="light"] .footer-icon-dark {
 }
 @keyframes graph-trace-forward { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes graph-trace-backward { from { stroke-dashoffset: -1; } to { stroke-dashoffset: 0; } }
-.intro-ego:has(.intro-ego-preview:not([hidden])) { z-index: 2; }
 .intro-ego-previews {
   position: absolute;
   inset: 0;
@@ -2077,7 +2075,8 @@ html[data-theme="light"] .footer-icon-dark {
   box-sizing: border-box;
   gap: 4px 8px;
   width: max-content;
-  max-width: min(100%, 240px, calc(100vw - 16px));
+  max-width: min(calc(100% - 16px), 240px);
+  max-height: calc(100% - 16px);
   overflow: auto;
   padding: 8px 10px;
   color: var(--text-primary);

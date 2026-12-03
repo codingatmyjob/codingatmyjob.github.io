@@ -10,8 +10,10 @@ const {
   image = getSiteUrl('images/cover/og-image.png'),
   imageAlt = 'Tangent site preview',
   type = 'website',
-  bodyClass = ''
+  bodyClass = '',
+  hasOwnMain = false
 } = Astro.props
+const MainContent = hasOwnMain ? 'div' : 'main'
 const brandedTitle = `Tangent | ${title}`
 const basePath = import.meta.env.BASE_URL || '/'
 const sitePath = (path) => `${basePath}${String(path).replace(/^\/+/, '')}`
@@ -173,9 +175,9 @@ const modified = [
           </nav>
         </div>
       </aside>
-      <div class="main-content">
+      <MainContent class="main-content">
         <slot />
-      </div>
+      </MainContent>
       <footer class="site-footer">
         <div class="footer-signoff">
           <img class="footer-icon footer-icon-dark" src={sitePath('images/tangent-mark-dark.svg')} alt="" aria-hidden="true" />

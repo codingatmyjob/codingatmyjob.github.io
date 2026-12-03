@@ -36,12 +36,12 @@ const catalogs = [
   { id: 'htb', title: 'HTB Writeups', description: 'Read Hack The Box machine writeups, lab notes, and useful command references.', items: catalogItems.htb }
 ]
 const featured = [
-  { id: 'how-fit-am-i', caption: '01 | Running Analytics' },
-  { id: 'traffic-live-object-detection', caption: '02 | Computer Vision' },
-  { id: 'prompt-injection-demo', caption: '03 | AI Security' }
-].flatMap(({ id, caption }) => {
+  'how-fit-am-i',
+  'traffic-live-object-detection',
+  'prompt-injection-demo'
+].flatMap((id) => {
   const item = articlesData.find((article) => article.id === id)
-  return item ? [{ item, caption }] : []
+  return item ? [item] : []
 })
 const homeSchema = JSON.stringify({
   '@context': 'https://schema.org',
@@ -70,12 +70,12 @@ const homeSchema = JSON.stringify({
             </div>
             <div class="feature-grid">
               <div class="feature-lead">
-                <ArticleCard item={featured[0].item} basePath={basePath} priority isFeatured featureCaption={featured[0].caption} />
+                <ArticleCard item={featured[0]} basePath={basePath} priority isFeatured />
               </div>
               {featured.length > 1 && (
                 <div class="feature-picks">
-                  {featured.slice(1).map(({ item, caption }) => (
-                    <ArticleCard item={item} basePath={basePath} isFeatured featureCaption={caption} showCover={false} />
+                  {featured.slice(1).map((item) => (
+                    <ArticleCard item={item} basePath={basePath} isFeatured showCover={false} />
                   ))}
                 </div>
               )}

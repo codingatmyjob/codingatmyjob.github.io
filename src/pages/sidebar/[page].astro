@@ -57,6 +57,7 @@ const jsonLd = extractJsonLd(rawHtml)
   canonical={canonical}
   type={pageMeta.type}
   bodyClass={isStatusHub ? 'article-open article-page status-hub-page' : 'article-open article-page'}
+  hasOwnMain={Boolean(rawMain)}
 >
   {headStyles.map((css) => <style is:inline set:html={css}></style>)}
   {jsonLd.map((json) => <script slot="head" type="application/ld+json" set:html={json}></script>)}
