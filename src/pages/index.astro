@@ -16,8 +16,9 @@ const catalogItems = {
   demos: articlesData.filter((article) => article.tags.includes('Demo')),
   htb: articlesData.filter((article) => article.tags.includes('HTB'))
 }
+const activityDate = (article) => article?.updatedAt || article?.publishedAt || ''
 const latestArticle = (items) => [...items].sort((a, b) =>
-  String(b.updatedAt || b.publishedAt).localeCompare(String(a.updatedAt || a.publishedAt))
+  activityDate(b).localeCompare(activityDate(a))
 )[0]
 const latestActivityLabel = (article) => {
   if (!article) return ''
@@ -36,6 +37,10 @@ const catalogs = [
   { id: 'demos', title: 'Demos', description: 'Try hands-on experiments, interactive tools, and working project prototypes.', items: catalogItems.demos },
   { id: 'htb', title: 'HTB Writeups', description: 'Read Hack The Box machine writeups, lab notes, and useful command references.', items: catalogItems.htb }
 ]
+const orderedCatalogs = [...catalogs].sort((a, b) => {
+  const dateDifference = activityDate(latestArticle(b.items)).localeCompare(activityDate(latestArticle(a.items)))
+  return dateDifference || b.items.length - a.items.length
+})
 const featured = [
   'how-fit-am-i',
   'traffic-live-object-detection',
@@ -90,19 +95,19 @@ const homeSchema = JSON.stringify({
           <h2>Explore the collection</h2>
         </div>
         <nav class="catalog-switcher catalog-switcher--home" aria-label="Article catalogs">
-          {catalogs.map((catalog) => {
+          {orderedCatalogs.map((catalog) => {
             const latest = latestArticle(catalog.items)
             return (
               <a href={`${basePath}catalog/${catalog.id}/`} class="catalog-card" data-catalog={catalog.id}>
                 <span class="catalog-copy">
                   <span class="catalog-title">
                     <strong>{catalog.title}</strong>
-                    <span class="catalog-entry-count">{catalog.items.length} {catalog.items.length === 1 ? 'article' : 'articles'}</span>
+                    <span class="catalog-entry-count">{catalog.entryCountText || `${catalog.items.length} ${catalog.items.length === 1 ? 'article' : 'articles'}`}</span>
                   </span>
                   <span class="catalog-description">{catalog.description}</span>
                 </span>
                 <span class="catalog-meta">
-                  <span>{latestActivityLabel(latest)}</span>
+                  <span>{catalog.activityLabel || latestActivityLabel(latest)}</span>
                 </span>
               </a>
             )

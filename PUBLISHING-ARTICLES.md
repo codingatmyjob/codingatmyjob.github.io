@@ -50,7 +50,8 @@ Add an entry to `baseArticlesData` in [`src/data/articles.js`](./src/data/articl
 
 - Match the filename exactly in `path`, including capitalization, but leave off `.html` and the leading slash. Keep `id` unique; use the slug for new articles.
 - Keep the title, publication date, and tags in sync with the HTML. `publishedAt` is the ISO date used for ordering; `date` is the display label. For a later update, add or revise `updatedAt` (`YYYY-MM-DD`) without changing the original publication date.
-- Every entry appears in **All Articles**. The exact tags `Cert`, `Demo`, and `HTB` also place it in **Certifications**, **Demos**, and **HTB Writeups**, respectively. Reuse existing tags where appropriate. If you set an optional `repoUrl`, the site adds the `Repo` tag automatically.
+- Every entry appears in **All Articles**. The exact tags `Cert`, `Demo`, and `HTB` also place it in **Certifications**, **Demos**, and **HTB Writeups**. Reuse existing tags where appropriate. If you set an optional `repoUrl`, the site adds the `Repo` tag automatically.
+- The **Building Blocks of the Internet** catalog is temporarily unpublished while its articles are researched; keep its drafts in `drafts/`.
 - To feature the article in **Highlights**, edit the `featured` array in [`src/pages/index.astro`](./src/pages/index.astro) and use the article's `id` and a caption. Leave it alone for ordinary publication.
 
 ## 3. Build, verify, and publish

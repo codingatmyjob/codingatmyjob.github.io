@@ -17,6 +17,5 @@ export const readTimesByPath = {
   "articles/prompt-injection-demo": "4 min",
   "articles/traffic-live-object-detection": "4 min",
   "articles/typeahead-demo": "4 min",
-  "articles/use-claude-code-for-free": "7 min",
   "articles/using-prismjs-to-style-code": "7 min"
 }

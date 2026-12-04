@@ -133,7 +133,12 @@ if (catalogReturnLink && document.referrer) {
   const label = catalogReturnLink.querySelector('[data-catalog-return-label]')
   if (referrer.origin === location.origin && homePath && label && referrer.pathname.startsWith(homePath)) {
     const catalog = referrer.pathname.slice(homePath.length).match(/^catalog\/(all|certs|demos|htb)\/?$/)?.[1]
-    const catalogTitles = { all: 'All Articles', certs: 'Certifications', demos: 'Demos', htb: 'HTB Writeups' }
+    const catalogTitles = {
+      all: 'All Articles',
+      certs: 'Certifications',
+      demos: 'Demos',
+      htb: 'HTB Writeups'
+    }
     if (catalog) {
       catalogReturnLink.href = `${referrer.pathname}${referrer.search}`
       label.textContent = catalogTitles[catalog]

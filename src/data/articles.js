@@ -22,7 +22,7 @@ const baseArticlesData = [
     description: 'Demo using Hugging Face to demonstrate a type of Direct Prompt Injection; System Prompt Extraction.',
     tags: ['Demo', 'AI', 'Security'],
     imageSrc: 'images/cover/hf-logo.svg',
-    imageAlt: 'Prompt Injection Demo'
+    imageAlt: 'Hugging Face logo.'
   },
   {
     id: 'how-i-built-a-related-articles-recommender',
@@ -45,7 +45,7 @@ const baseArticlesData = [
     title: 'How I Built an Article Upvote System',
     description: 'An overview of Tangent\’s upvote system, built with Cloudflare Workers and D1.',
     tags: ['Notes', 'Cloudflare', 'SQL', 'JavaScript', 'API'],
-    imageSrc: 'images/cover/Cloudflare.svg',
+    imageSrc: 'images/cover/Cloudflare_Logo.svg',
     imageAlt: 'Cloudflare logo'
   },
   {
@@ -93,17 +93,6 @@ const baseArticlesData = [
     imageSrc: 'images/cover/prismjs-logo.svg',
     imageAlt: 'Using Prism.js',
     imageInset: 'roomy'
-  },
-  {
-    id: 'use-claude-code-for-free',
-    path: 'articles/use-claude-code-for-free',
-    publishedAt: '2026-06-12',
-    date: 'June 12, 2026',
-    title: 'Use Claude Code for Free',
-    description: 'Run Claude Code with free/local models. With tool-calling and context limits, is it doable?',
-    tags: ['Reference', 'Claude', 'AI', 'Windows'],
-    imageSrc: 'images/cover/claudecode.png',
-    imageAlt: 'Use Claude Code for Free'
   },
   {
     id: 'discord-spotify-activity-tracker',

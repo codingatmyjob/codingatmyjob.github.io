@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tangent | BBOTI #4 - ClientHello: TLS</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <main class="article-container">
+        <h1>BBOTI #4 - ClientHello: TLS</h1>
+        <div class="meta">
+            <time datetime="2027-01-08">January 8, 2027</time>
+        </div>
+        <div class="tags">
+            <span class="tag">Notes</span><span class="tag">BBOTI</span><span class="tag">TLS</span>
+        </div>
+
+        <article>
+            <p>This is part four of Building Blocks of the Internet, exploring the connection setup that happens before encrypted application data can flow.</p>
+
+            <h2>What happens before encryption?</h2>
+            <p>[Explain the TLS handshake and the ClientHello’s role. Verify how the description applies across TLS versions and modes.]</p>
+
+            <h2>What the ClientHello reveals</h2>
+            <h3>Server Name Indication</h3>
+            <p>[Explain when SNI is visible, what observers can infer, and what it does not reveal.]</p>
+            <h3>Client fingerprints</h3>
+            <p>[Introduce JA3 and JA4, how fingerprints are derived, and their limitations for identifying a client.]</p>
+
+            <h2>Blocking, censorship, and ECH</h2>
+            <p>[Research how SNI can be used to block connections and what Encrypted ClientHello changes. Verify and source the 2024 reports about Russia blocking Cloudflare's ECH.]</p>
+
+            <h2>What to remember</h2>
+            <ul>
+                <li>[The privacy boundary before encrypted application data]</li>
+                <li>[The trade-offs and limits of fingerprinting defenses]</li>
+            </ul>
+
+            <h2>Sources and further reading</h2>
+            <ul>
+                <li>[Add TLS specifications, fingerprinting references, and primary reporting.]</li>
+            </ul>
+        </article>
+    </main>
+</body>
+</html>

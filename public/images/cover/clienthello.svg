@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">TLS network diagram</title>
+  <desc id="desc">A client and server exchange messages over a secured connection, with TLS below.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M155 175H525" stroke="#263b54" stroke-width="8" />
+    <path d="M155 175H525" stroke="#d8e6ed" stroke-width="4" />
+  </g>
+  <g stroke="#263b54" stroke-width="8">
+    <circle cx="155" cy="175" r="48" fill="#76cbe8" />
+    <circle cx="525" cy="175" r="48" fill="#f3f0e8" />
+  </g>
+  <g fill="none" stroke="#263b54" stroke-width="6" stroke-linecap="round">
+    <path d="M137 164h36m-36 11h36m-36 11h36" />
+    <path d="M507 164h36m-36 11h36m-36 11h36" />
+  </g>
+  <path d="M322 164v-13a18 18 0 0 1 36 0v13" fill="none" stroke="#f38020" stroke-width="9" stroke-linecap="round" />
+  <rect x="310" y="160" width="60" height="52" rx="9" fill="#f3f0e8" stroke="#263b54" stroke-width="8" />
+  <circle cx="340" cy="183" r="5" fill="#f38020" />
+  <path d="M340 188v9" stroke="#f38020" stroke-width="6" stroke-linecap="round" />
+  <path d="M294 163L306 175 294 187M386 163L374 175 386 187" fill="none" stroke="#f38020" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="340" y="330" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" text-anchor="middle">TLS</text>
+</svg>
