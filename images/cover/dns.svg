@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">DNS network diagram</title>
+  <desc id="desc">A client queries a recursive resolver, which looks up the name in the DNS hierarchy.</desc>
+  <g fill="none" stroke-linecap="round">
+    <path d="M145 142H533" stroke="#263b54" stroke-width="8" />
+    <path d="M145 142H533" stroke="#d8e6ed" stroke-width="4" />
+  </g>
+  <g stroke="#263b54" stroke-width="7" stroke-linecap="round">
+    <rect x="92" y="100" width="106" height="84" rx="14" fill="#f3f0e8" />
+    <rect x="286" y="100" width="106" height="84" rx="14" fill="#f38020" />
+    <rect x="480" y="100" width="106" height="84" rx="14" fill="#d8e6ed" />
+    <path d="M116 130h58m-58 24h58M310 130h58m-58 24h58M504 130h58m-58 24h58" />
+  </g>
+  <path d="M270.5 130L282.5 142 270.5 154M464.5 130L476.5 142 464.5 154" fill="none" stroke="#f38020" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="20" text-anchor="middle">
+    <text x="145" y="222">Client</text>
+    <text x="339" y="222">Resolver</text>
+    <text x="533" y="222">DNS hierarchy</text>
+  </g>
+  <text x="340" y="330" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" text-anchor="middle">DNS</text>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">BGP network diagram</title>
+  <desc id="desc">Three networks exchange routes, with one route highlighted and BGP below.</desc>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M203 154c78-83 196-83 274 0" stroke="#263b54" stroke-width="10" />
+    <path d="M203 154c78-83 196-83 274 0" stroke="#b8c8d6" stroke-width="5" />
+    <path d="M170 180H510" stroke="#f38020" stroke-width="10" />
+  </g>
+  <g stroke="#263b54" stroke-width="8">
+    <circle cx="170" cy="180" r="42" fill="#76cbe8" />
+    <circle cx="340" cy="180" r="42" fill="#f38020" />
+    <circle cx="510" cy="180" r="42" fill="#f3f0e8" />
+  </g>
+  <path d="M282 168L294 180 282 192M452 168L464 180 452 192" fill="none" stroke="#f38020" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="340" y="330" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" text-anchor="middle">BGP</text>
+</svg>

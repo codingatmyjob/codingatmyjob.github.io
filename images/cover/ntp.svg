@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 380" role="img" aria-labelledby="title desc">
+  <title id="title">NTP network diagram</title>
+  <desc id="desc">A time server synchronizes three connected clients, with NTP below.</desc>
+  <g fill="none" stroke="#b8c8d6" stroke-width="8" stroke-linecap="round">
+    <path d="M340 156 168 104m172 52 172-52M340 156 228 230m112-74 112 74" />
+  </g>
+  <g fill="#f3f0e8" stroke="#263b54" stroke-width="8">
+    <circle cx="168" cy="104" r="32" />
+    <circle cx="512" cy="104" r="32" />
+    <circle cx="228" cy="230" r="32" />
+    <circle cx="452" cy="230" r="32" />
+  </g>
+  <circle cx="340" cy="156" r="52" fill="#76cbe8" stroke="#263b54" stroke-width="8" />
+  <path d="M340 121v36l24 16" fill="none" stroke="#f38020" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+  <text x="340" y="330" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="76" font-weight="700" text-anchor="middle">NTP</text>
+</svg>

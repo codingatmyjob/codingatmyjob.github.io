@@ -1,22 +1,22 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-04T20:46:53.474Z",
+  "generatedAt": "2026-12-04T22:12:43.590Z",
   "method": "tfidf+kmeans+cosine",
   "minRelatedScore": 0.11,
-  "maxObservedScore": 0.536921,
-  "articleCount": 20,
+  "maxObservedScore": 0.53721,
+  "articleCount": 19,
   "k": 3,
   "clusters": [
     {
       "id": 0,
-      "size": 6,
+      "size": 5,
       "tags": [
         "htb",
-        "reference",
-        "ai",
         "javascript",
         "library",
-        "writeup"
+        "writeup",
+        "machine",
+        "reference"
       ]
     },
     {
@@ -50,7 +50,7 @@
       "related": [
         {
           "slug": "HTB-Command-Cheatsheet",
-          "score": 0.315356
+          "score": 0.315686
         }
       ]
     },
@@ -59,7 +59,7 @@
       "related": [
         {
           "slug": "HTB-Artificial-Writeup",
-          "score": 0.315356
+          "score": 0.315686
         }
       ]
     },
@@ -68,11 +68,11 @@
       "related": [
         {
           "slug": "how-i-passed-security-plus",
-          "score": 0.193929
+          "score": 0.19142
         },
         {
           "slug": "how-i-passed-network-plus",
-          "score": 0.153869
+          "score": 0.152761
         }
       ]
     },
@@ -81,19 +81,19 @@
       "related": [
         {
           "slug": "discord-spotify-activity-tracker",
-          "score": 0.283584
+          "score": 0.283171
         },
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.18161
+          "score": 0.184244
         },
         {
           "slug": "how-fit-am-i",
-          "score": 0.124342
+          "score": 0.12632
         },
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.115901
+          "score": 0.118698
         }
       ]
     },
@@ -102,19 +102,19 @@
       "related": [
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.185551
+          "score": 0.185828
         },
         {
           "slug": "typeahead-demo",
-          "score": 0.184063
+          "score": 0.183688
         },
         {
           "slug": "how-i-built-a-related-articles-recommender",
-          "score": 0.178891
+          "score": 0.177072
         },
         {
           "slug": "traffic-live-object-detection",
-          "score": 0.131208
+          "score": 0.132553
         }
       ]
     },
@@ -123,7 +123,7 @@
       "related": [
         {
           "slug": "creating-a-pokemon-stock-bot",
-          "score": 0.283584
+          "score": 0.283171
         }
       ]
     },
@@ -132,19 +132,19 @@
       "related": [
         {
           "slug": "typeahead-demo",
-          "score": 0.206012
+          "score": 0.210436
         },
         {
           "slug": "how-i-built-a-related-articles-recommender",
-          "score": 0.145009
+          "score": 0.144959
         },
         {
           "slug": "creating-a-pokemon-stock-bot",
-          "score": 0.124342
+          "score": 0.12632
         },
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.120196
+          "score": 0.120716
         }
       ]
     },
@@ -153,19 +153,19 @@
       "related": [
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.241784
+          "score": 0.253741
         },
         {
           "slug": "using-prismjs-to-style-code",
-          "score": 0.185812
+          "score": 0.188341
         },
         {
           "slug": "cruise-size-comparisons",
-          "score": 0.178891
+          "score": 0.177072
         },
         {
           "slug": "how-fit-am-i",
-          "score": 0.145009
+          "score": 0.144959
         }
       ]
     },
@@ -174,23 +174,23 @@
       "related": [
         {
           "slug": "how-i-built-a-related-articles-recommender",
-          "score": 0.241784
+          "score": 0.253741
         },
         {
           "slug": "new-http-query-method",
-          "score": 0.13866
+          "score": 0.139973
         },
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.122782
-        },
-        {
-          "slug": "using-prismjs-to-style-code",
-          "score": 0.116059
+          "score": 0.12623
         },
         {
           "slug": "creating-a-pokemon-stock-bot",
-          "score": 0.115901
+          "score": 0.118698
+        },
+        {
+          "slug": "using-prismjs-to-style-code",
+          "score": 0.118107
         }
       ]
     },
@@ -199,15 +199,15 @@
       "related": [
         {
           "slug": "how-i-passed-oci-foundations-associate",
-          "score": 0.354079
+          "score": 0.353191
         },
         {
           "slug": "how-i-passed-network-plus",
-          "score": 0.255512
+          "score": 0.254504
         },
         {
           "slug": "how-i-passed-security-plus",
-          "score": 0.253821
+          "score": 0.252935
         }
       ]
     },
@@ -216,19 +216,19 @@
       "related": [
         {
           "slug": "how-i-passed-security-plus",
-          "score": 0.536921
+          "score": 0.53721
         },
         {
           "slug": "how-i-passed-oci-foundations-associate",
-          "score": 0.257745
+          "score": 0.259213
         },
         {
           "slug": "how-i-passed-azure-ai-fundamentals",
-          "score": 0.255512
+          "score": 0.254504
         },
         {
           "slug": "VirtualBox-Home-Lab-Setup",
-          "score": 0.153869
+          "score": 0.152761
         }
       ]
     },
@@ -237,15 +237,15 @@
       "related": [
         {
           "slug": "how-i-passed-azure-ai-fundamentals",
-          "score": 0.354079
+          "score": 0.353191
         },
         {
           "slug": "how-i-passed-network-plus",
-          "score": 0.257745
+          "score": 0.259213
         },
         {
           "slug": "how-i-passed-security-plus",
-          "score": 0.254272
+          "score": 0.254232
         }
       ]
     },
@@ -254,19 +254,19 @@
       "related": [
         {
           "slug": "how-i-passed-network-plus",
-          "score": 0.536921
+          "score": 0.53721
         },
         {
           "slug": "how-i-passed-oci-foundations-associate",
-          "score": 0.254272
+          "score": 0.254232
         },
         {
           "slug": "how-i-passed-azure-ai-fundamentals",
-          "score": 0.253821
+          "score": 0.252935
         },
         {
           "slug": "VirtualBox-Home-Lab-Setup",
-          "score": 0.193929
+          "score": 0.19142
         }
       ]
     },
@@ -275,7 +275,7 @@
       "related": [
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.13866
+          "score": 0.139973
         }
       ]
     },
@@ -284,27 +284,27 @@
       "related": [
         {
           "slug": "cruise-size-comparisons",
-          "score": 0.185551
+          "score": 0.185828
         },
         {
           "slug": "creating-a-pokemon-stock-bot",
-          "score": 0.18161
+          "score": 0.184244
         },
         {
           "slug": "traffic-live-object-detection",
-          "score": 0.172755
+          "score": 0.172583
         },
         {
           "slug": "typeahead-demo",
-          "score": 0.150362
+          "score": 0.151542
         },
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.122782
+          "score": 0.12623
         },
         {
           "slug": "how-fit-am-i",
-          "score": 0.120196
+          "score": 0.120716
         }
       ]
     },
@@ -312,16 +312,12 @@
       "cluster": 0,
       "related": [
         {
-          "slug": "use-claude-code-for-free",
-          "score": 0.181687
-        },
-        {
           "slug": "traffic-live-object-detection",
-          "score": 0.141446
+          "score": 0.149407
         },
         {
           "slug": "typeahead-demo",
-          "score": 0.120839
+          "score": 0.11932
         }
       ]
     },
@@ -330,23 +326,19 @@
       "related": [
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.172755
+          "score": 0.172583
         },
         {
           "slug": "prompt-injection-demo",
-          "score": 0.141446
-        },
-        {
-          "slug": "use-claude-code-for-free",
-          "score": 0.13689
+          "score": 0.149407
         },
         {
           "slug": "using-prismjs-to-style-code",
-          "score": 0.133638
+          "score": 0.133373
         },
         {
           "slug": "cruise-size-comparisons",
-          "score": 0.131208
+          "score": 0.132553
         }
       ]
     },
@@ -355,32 +347,19 @@
       "related": [
         {
           "slug": "how-fit-am-i",
-          "score": 0.206012
+          "score": 0.210436
         },
         {
           "slug": "cruise-size-comparisons",
-          "score": 0.184063
+          "score": 0.183688
         },
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.150362
+          "score": 0.151542
         },
         {
           "slug": "prompt-injection-demo",
-          "score": 0.120839
-        }
-      ]
-    },
-    "use-claude-code-for-free": {
-      "cluster": 0,
-      "related": [
-        {
-          "slug": "prompt-injection-demo",
-          "score": 0.181687
-        },
-        {
-          "slug": "traffic-live-object-detection",
-          "score": 0.13689
+          "score": 0.11932
         }
       ]
     },
@@ -389,15 +368,15 @@
       "related": [
         {
           "slug": "how-i-built-a-related-articles-recommender",
-          "score": 0.185812
+          "score": 0.188341
         },
         {
           "slug": "traffic-live-object-detection",
-          "score": 0.133638
+          "score": 0.133373
         },
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.116059
+          "score": 0.118107
         }
       ]
     }
