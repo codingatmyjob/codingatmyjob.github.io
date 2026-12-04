@@ -6,6 +6,7 @@ import { articlesData } from '../data/articles.js'
 import { getSiteUrl } from '../siteUrls.js'
 
 const basePath = import.meta.env.BASE_URL || '/'
+const votesApi = import.meta.env.PUBLIC_VOTES_API_URL?.trim()
 const pageTitle = 'Cybersecurity & Data Science Portfolio'
 const description = 'Explore cybersecurity and data science projects, interactive demos, technical notes, and experiments on Tangent.'
 const canonical = getSiteUrl()
@@ -61,7 +62,7 @@ const homeSchema = JSON.stringify({
 
   <section class="content-area">
     <div id="articles-view">
-      <div class="portfolio-showcase" id="portfolio-showcase">
+      <div class="portfolio-showcase" id="portfolio-showcase" data-votes-api={votesApi}>
         <PortfolioIntro pageTitle={pageTitle} />
         {featured.length > 0 && (
           <section aria-labelledby="highlighted-work-heading">
@@ -111,4 +112,7 @@ const homeSchema = JSON.stringify({
 
     </div>
   </section>
+  <script>
+    import '../scripts/home.js'
+  </script>
 </SiteLayout>

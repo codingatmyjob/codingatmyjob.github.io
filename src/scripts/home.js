@@ -5,6 +5,23 @@ const config = document.getElementById('home-data')
 const grid = document.getElementById('articles-grid')
 const layoutControls = document.getElementById('article-layout-controls')
 const refreshTagPacking = observeCardTags(document)
+const featuredShowcase = document.querySelector('.portfolio-showcase[data-votes-api]')
+
+if (featuredShowcase) {
+  fetchVoteTotals(featuredShowcase.dataset.votesApi).then((counts) => {
+    featuredShowcase.querySelectorAll('.article-card[data-path]').forEach((card) => {
+      const slug = String(card.dataset.path || '').replace(/^\/?articles\//, '').replace(/\.html$/, '')
+      const count = counts.get(slug)
+      if (count === undefined || count === 0) return
+      const tally = document.createElement('span')
+      tally.className = 'article-card-vote-count'
+      tally.textContent = tileVoteLabel(count)
+      card.querySelector('.article-card-meta').append(tally)
+    })
+  }).catch((error) => {
+    console.warn('Could not load highlighted article vote totals:', error)
+  })
+}
 
 if (config && grid) {
   const articles = JSON.parse(config.dataset.articles || '[]')
