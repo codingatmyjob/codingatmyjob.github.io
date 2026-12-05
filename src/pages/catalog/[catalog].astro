@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro'
 import ArticleCard from '../../components/ArticleCard.astro'
 import { articlesData } from '../../data/articles.js'
+import { recentArticles } from '../../lib/highlightedArticles.js'
 import { getSiteUrl } from '../../siteUrls.js'
 
 export function getStaticPaths() {
@@ -39,10 +40,20 @@ const catalogConfig = {
   }
 }[catalog]
 const tags = [...new Set(catalogConfig.items.flatMap((article) => article.tags))].sort()
+const initialItems = recentArticles(catalogConfig.items)
 const canonical = getSiteUrl(`${basePath}catalog/${catalog}/`)
 ---
 
 <SiteLayout title={catalogConfig.title} description={catalogConfig.description} canonical={canonical}>
+  <script slot="head" is:inline>
+    try {
+      if (localStorage.getItem('tangentArticleLayout') === 'wide') {
+        document.documentElement.classList.add('article-layout-wide-pending')
+      }
+    } catch (error) {
+      console.warn('Article layout preference could not be read before render:', error)
+    }
+  </script>
   <section class="content-area">
     <div id="articles-view">
       <div class="articles-controls">
@@ -120,7 +131,7 @@ const canonical = getSiteUrl(`${basePath}catalog/${catalog}/`)
         </div>
       </div>
       <div class="articles-grid" id="articles-grid">
-        {catalogConfig.items.map((item, index) => <ArticleCard item={item} basePath={basePath} priority={index === 0} />)}
+        {initialItems.map((item, index) => <ArticleCard item={item} basePath={basePath} priority={index === 0} />)}
       </div>
       <div class="pagination-container" hidden>
         <div class="pagination">

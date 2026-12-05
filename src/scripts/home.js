@@ -73,6 +73,7 @@ if (featuredShowcase) {
 
 if (config && grid) {
   const articles = JSON.parse(config.dataset.articles || '[]')
+  const cardCache = new Map(Array.from(grid.querySelectorAll('.article-card[data-path]'), (card) => [card.dataset.path, card]))
   const basePath = config.dataset.base || '/'
   const searchInput = document.getElementById('article-search')
   const searchThrobber = document.querySelector('.search-throbber')
@@ -128,7 +129,15 @@ if (config && grid) {
     if (!voteCounts) return
     root.querySelectorAll('.article-card[data-path]').forEach((card) => {
       const count = voteCountFor(card.dataset.path)
-      if (count === undefined || count === 0) return
+      const existingTally = card.querySelector('.article-card-vote-count')
+      if (count === undefined || count === 0) {
+        existingTally?.remove()
+        return
+      }
+      if (existingTally) {
+        existingTally.textContent = tileVoteLabel(count)
+        return
+      }
       const tally = document.createElement('span')
       tally.className = 'article-card-vote-count'
       tally.textContent = tileVoteLabel(count)
@@ -163,7 +172,6 @@ if (config && grid) {
   }
 
   const createCard = (article, index) => {
-    const wide = grid.dataset.layout === 'wide'
     const tags = article.tags || []
     const image = imageFor(article.imageSrc)
     const preview = article.previewGif ? `<source media="(prefers-reduced-motion: no-preference)" srcset="${escapeHtml(imageFor(article.previewGif))}">` : ''
@@ -174,17 +182,59 @@ if (config && grid) {
     const metadata = `<span class="article-date">${escapeHtml(article.date)}</span>${article.readingTime
       ? `<span class="article-byline-separator" aria-hidden="true"> &#183; </span><span class="reading-time">${escapeHtml(article.readingTime)} read</span>`
       : ''}`
-    const meta = `<div class="article-card-meta${wide ? ' article-index-meta' : ''}"><div class="article-card-byline">${metadata}</div></div>`
+    const meta = `<div class="article-card-meta"><div class="article-card-byline">${metadata}</div></div>`
     const title = `<div class="article-title">${escapeHtml(article.title)}</div>`
 
     return `<a class="article-card" href="${escapeHtml(routeFor(article.path))}" data-path="${escapeHtml(article.path)}">
-      ${wide ? '' : `<div class="article-image">${imageMarkup}</div>`}
+      <div class="article-image">${imageMarkup}</div>
       <div class="article-content">
-        ${wide ? `<div class="article-index-heading">${title}${meta}</div>` : `${meta}${title}`}
+        ${meta}${title}
         <div class="article-description">${escapeHtml(article.description)}</div>
         ${tags.length ? `<div class="article-tags">${tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div>` : ''}
       </div>
     </a>`
+  }
+
+  const setCardLayout = (card, wide) => {
+    const content = card.querySelector('.article-content')
+    const meta = card.querySelector('.article-card-meta')
+    const title = card.querySelector('.article-title')
+    if (!content || !meta || !title) throw new Error('Article card has an invalid layout')
+
+    const heading = content.querySelector('.article-index-heading')
+    if (wide && !heading) {
+      const wrapper = document.createElement('div')
+      wrapper.className = 'article-index-heading'
+      wrapper.append(title, meta)
+      content.insertBefore(wrapper, content.firstChild)
+      meta.classList.add('article-index-meta')
+    } else if (!wide && heading) {
+      content.insertBefore(meta, heading)
+      content.insertBefore(title, meta.nextSibling)
+      heading.remove()
+      meta.classList.remove('article-index-meta')
+    }
+  }
+
+  const renderCards = (items) => {
+    const nextCards = items.map((article, index) => {
+      let card = cardCache.get(article.path)
+      if (!card) {
+        const template = document.createElement('template')
+        template.innerHTML = createCard(article, index)
+        card = template.content.firstElementChild
+        if (!card) throw new Error(`Could not render article card: ${article.path}`)
+        cardCache.set(article.path, card)
+      }
+      setCardLayout(card, grid.dataset.layout === 'wide')
+      return card
+    })
+
+    nextCards.forEach((card, index) => {
+      const current = grid.children[index]
+      if (current !== card) grid.insertBefore(card, current || null)
+    })
+    while (grid.children.length > nextCards.length) grid.lastElementChild.remove()
   }
 
   const setUrl = () => {
@@ -328,9 +378,9 @@ if (config && grid) {
           return sortOrder === 'longest-read' ? readTimeB - readTimeA : readTimeA - readTimeB
         }
       }
-      const left = a.publishedAt ? new Date(a.publishedAt) : new Date('2099-12-31')
-      const right = b.publishedAt ? new Date(b.publishedAt) : new Date('2099-12-31')
-      return sortOrder === 'oldest' ? left - right : right - left
+      const dateDifference = (b.publishedAt || '').localeCompare(a.publishedAt || '')
+      return (sortOrder === 'oldest' ? -dateDifference : dateDifference) ||
+        a.title.localeCompare(b.title)
     })
 
     const visibleTags = [...new Set([...selectedTags, ...filtered.flatMap((article) => article.tags)])].sort()
@@ -354,13 +404,15 @@ if (config && grid) {
     currentPage = Math.min(currentPage, totalPages)
     const first = (currentPage - 1) * pageSize
     const cards = filtered.slice(first, first + pageSize)
-    grid.innerHTML = cards.length
-      ? cards.map((article, index) => createCard(article, index)).join('')
-      : `<div class="no-results"><div class="no-results-content">
+    if (cards.length) {
+      renderCards(cards)
+    } else {
+      grid.innerHTML = `<div class="no-results"><div class="no-results-content">
           <svg class="no-results-icon" viewBox="0 0 24 24" width="48" height="48" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
           <h3 class="no-results-title">No articles found</h3>
           <p class="no-results-message">Try adjusting your search terms or filters to find what you're looking for.</p>
         </div></div>`
+    }
 
     showVoteCounts(grid)
     refreshTagPacking()
@@ -425,7 +477,9 @@ if (config && grid) {
   updateSortLabel()
   updateFilterState()
   setUrl()
-  render()
+  render().finally(() => {
+    document.documentElement.classList.remove('article-layout-wide-pending')
+  })
   if (config.dataset.votesApi) loadVoteCounts()
 
   const handleSearchInput = (event) => {
