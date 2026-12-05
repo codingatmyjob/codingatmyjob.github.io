@@ -26,3 +26,16 @@ it('adds sidebar sharing without replacing main attributes or adding article-onl
   expect(html).not.toContain('data-catalog-return')
   expect(html).not.toContain('data-article-vote')
 })
+
+it('places the article upvote button to the right of Home', () => {
+  const html = addPageToolbar('<main><h1>Article</h1></main>', {
+    basePath: '/',
+    title: 'Article',
+    description: 'Article description',
+    canonical: 'https://example.com/articles/article/',
+    article: true,
+    voteButton: '<button data-article-vote></button>'
+  })
+
+  expect(html.indexOf('aria-label="Home"')).toBeLessThan(html.indexOf('data-article-vote'))
+})
