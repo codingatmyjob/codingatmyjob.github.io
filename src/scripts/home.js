@@ -1,5 +1,7 @@
 import { observeCardTags } from './tag-packing.js'
 import { fetchVoteTotals, tileVoteLabel } from './vote-totals.js'
+import { articlesData } from '../data/articles.js'
+import { highlightedArticles, recentArticles } from '../lib/highlightedArticles.js'
 
 const config = document.getElementById('home-data')
 const grid = document.getElementById('articles-grid')
@@ -8,7 +10,46 @@ const refreshTagPacking = observeCardTags(document)
 const featuredShowcase = document.querySelector('.portfolio-showcase[data-votes-api]')
 
 if (featuredShowcase) {
-  fetchVoteTotals(featuredShowcase.dataset.votesApi).then((counts) => {
+  const basePath = featuredShowcase.dataset.basePath || '/'
+  const escapeHtml = (value) => String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+  const routeFor = (article) => `${basePath}articles/${String(article.path).replace(/^articles\//, '').replace(/\.html$/, '')}/`
+  const imageFor = (source) => {
+    if (!source || source.startsWith('http')) return source || ''
+    if (source.startsWith('/')) return `${basePath}${source.replace(/^\/+/, '')}`
+    return `${basePath}${source}`
+  }
+  const renderFeatured = (items) => {
+    const grid = featuredShowcase.querySelector('.feature-grid')
+    if (!grid) return
+    grid.innerHTML = `
+      <div class="feature-lead">
+        ${items.length ? renderFeaturedCard(items[0], true) : ''}
+      </div>
+      ${items.length > 1 ? `<div class="feature-picks">${items.slice(1).map((item) => renderFeaturedCard(item, false)).join('')}</div>` : ''}
+    `
+  }
+  const renderFeaturedCard = (item, lead) => {
+    const previewGif = item.previewGif ? `${basePath}${item.previewGif}` : ''
+    const imageSrc = imageFor(item.imageSrc)
+    const cover = lead
+      ? `<div class="article-image">${imageSrc ? `<picture>${previewGif ? `<source media="(prefers-reduced-motion: no-preference)" srcset="${escapeHtml(previewGif)}">` : ''}<img class="article-card-image ${escapeHtml(item.imageClassName || '')}" src="${escapeHtml(imageSrc)}" alt="${escapeHtml(item.imageAlt || item.title)}" loading="eager" fetchpriority="high" decoding="async"></picture>` : escapeHtml(item.imageLabel || item.title)}</div>`
+      : ''
+    return `<a class="article-card" href="${escapeHtml(routeFor(item))}" data-path="${escapeHtml(item.path)}">
+      ${cover}
+      <div class="article-content">
+        <div class="article-card-meta"><div class="article-card-byline"><span class="article-date">${escapeHtml(item.date)}</span>${item.readingTime ? `<span class="article-byline-separator" aria-hidden="true"> &#183; </span><span class="reading-time">${escapeHtml(item.readingTime)} read</span>` : ''}</div></div>
+        ${lead ? `<h3 class="article-title">${escapeHtml(item.title)}</h3>` : `<div class="article-title">${escapeHtml(item.title)}</div>`}
+        <div class="article-description">${escapeHtml(item.description)}</div>
+        <div class="article-tags">${item.tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div>
+      </div>
+    </a>`
+  }
+  const showFeaturedVoteCounts = (counts) => {
     featuredShowcase.querySelectorAll('.article-card[data-path]').forEach((card) => {
       const slug = String(card.dataset.path || '').replace(/^\/?articles\//, '').replace(/\.html$/, '')
       const count = counts.get(slug)
@@ -18,8 +59,15 @@ if (featuredShowcase) {
       tally.textContent = tileVoteLabel(count)
       card.querySelector('.article-card-meta').append(tally)
     })
+  }
+
+  fetchVoteTotals(featuredShowcase.dataset.votesApi).then((counts) => {
+    const featured = highlightedArticles(articlesData, counts)
+    renderFeatured(featured)
+    showFeaturedVoteCounts(counts)
   }).catch((error) => {
     console.warn('Could not load highlighted article vote totals:', error)
+    renderFeatured(recentArticles(articlesData))
   })
 }
 

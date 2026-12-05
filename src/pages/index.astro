@@ -3,6 +3,7 @@ import SiteLayout from '../layouts/SiteLayout.astro'
 import ArticleCard from '../components/ArticleCard.astro'
 import PortfolioIntro from '../components/PortfolioIntro.astro'
 import { articlesData } from '../data/articles.js'
+import { highlightedArticles } from '../lib/highlightedArticles.js'
 import { getSiteUrl } from '../siteUrls.js'
 
 const basePath = import.meta.env.BASE_URL || '/'
@@ -41,14 +42,7 @@ const orderedCatalogs = [...catalogs].sort((a, b) => {
   const dateDifference = activityDate(latestArticle(b.items)).localeCompare(activityDate(latestArticle(a.items)))
   return dateDifference || b.items.length - a.items.length
 })
-const featured = [
-  'how-fit-am-i',
-  'traffic-live-object-detection',
-  'prompt-injection-demo'
-].flatMap((id) => {
-  const item = articlesData.find((article) => article.id === id)
-  return item ? [item] : []
-})
+const featured = highlightedArticles(articlesData)
 const homeSchema = JSON.stringify({
   '@context': 'https://schema.org',
   '@graph': [
@@ -67,7 +61,7 @@ const homeSchema = JSON.stringify({
 
   <section class="content-area">
     <div id="articles-view">
-      <div class="portfolio-showcase" id="portfolio-showcase" data-votes-api={votesApi}>
+      <div class="portfolio-showcase" id="portfolio-showcase" data-votes-api={votesApi} data-base-path={basePath}>
         <PortfolioIntro pageTitle={pageTitle} />
         {featured.length > 0 && (
           <section aria-labelledby="highlighted-work-heading">
