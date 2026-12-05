@@ -78,7 +78,7 @@ const canonical = getSiteUrl(`${basePath}catalog/${catalog}/`)
                 </button>
                 <div class="sort-dropdown" hidden>
                   <div class="sort-options-list">
-                    {[['newest','Newest'],['oldest','Oldest'],['a-z','A-Z'],['z-a','Z-A']].map(([value,label]) =>
+                    {[['newest','Newest'],['oldest','Oldest'],['a-z','A-Z'],['z-a','Z-A'],['longest-read','Longest'],['shortest-read','Shortest']].map(([value,label]) =>
                       <button class="sort-option" type="button" data-sort={value}>{label}</button>
                     )}
                     {votesApi && <button class="sort-option" type="button" data-sort="votes">Votes</button>}

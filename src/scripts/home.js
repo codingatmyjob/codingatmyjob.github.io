@@ -239,8 +239,8 @@ if (config && grid) {
     sortToggle.setAttribute('aria-label', `Sort: ${label}`)
     sortToggle.title = `Sort: ${label}`
     const arrow = sortToggle.querySelector('.dropdown-arrow')
-    arrow.classList.toggle('arrow-up', ['oldest', 'z-a'].includes(sortOrder))
-    arrow.classList.toggle('arrow-down', !['oldest', 'z-a'].includes(sortOrder))
+    arrow.classList.toggle('arrow-up', ['oldest', 'z-a', 'shortest-read'].includes(sortOrder))
+    arrow.classList.toggle('arrow-down', !['oldest', 'z-a', 'shortest-read'].includes(sortOrder))
     sortOptions.forEach((button, value) => {
       button.classList.toggle('active', value === sortOrder)
     })
@@ -317,6 +317,16 @@ if (config && grid) {
       if (sortOrder === 'votes') {
         const difference = (voteCountFor(b.path) ?? 0) - (voteCountFor(a.path) ?? 0)
         if (difference) return difference
+      }
+      if (sortOrder === 'longest-read' || sortOrder === 'shortest-read') {
+        const readTimeA = Number.parseInt(a.readingTime, 10)
+        const readTimeB = Number.parseInt(b.readingTime, 10)
+        const hasReadTimeA = Number.isFinite(readTimeA)
+        const hasReadTimeB = Number.isFinite(readTimeB)
+        if (hasReadTimeA !== hasReadTimeB) return hasReadTimeA ? -1 : 1
+        if (hasReadTimeA && readTimeA !== readTimeB) {
+          return sortOrder === 'longest-read' ? readTimeB - readTimeA : readTimeA - readTimeB
+        }
       }
       const left = a.publishedAt ? new Date(a.publishedAt) : new Date('2099-12-31')
       const right = b.publishedAt ? new Date(b.publishedAt) : new Date('2099-12-31')
