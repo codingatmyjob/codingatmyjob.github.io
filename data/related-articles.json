@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-12T01:10:19.342Z",
+  "generatedAt": "2026-12-12T01:24:47.795Z",
   "method": "tfidf+kmeans+cosine",
   "minRelatedScore": 0.11,
   "maxObservedScore": 0.580269,
