@@ -1,0 +1,781 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Tangent | BBOTI #1 - Names: DNS</title><meta name="description" content="A beginner-friendly introduction to DNS, how domain names resolve to IP addresses, and why DNS failures can affect services."><link rel="canonical" href="https://codingatmyjob.github.io/articles/bboti-01-names-dns/"><link rel="alternate" type="application/rss+xml" title="Tangent | Latest articles" href="/rss.xml"><link id="tab-icon" rel="icon" type="image/png" sizes="48x48" href="/favicon/favicon-48x48.png?v=2" data-dark-src="/favicon/favicon-48x48-dark.png?v=2"><link id="apple-touch-icon" rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png?v=2" data-dark-src="/favicon/apple-touch-icon-dark.png?v=2"><link id="app-manifest" rel="manifest" href="/favicon/site.webmanifest?v=2" data-dark-src="/favicon/site-dark.webmanifest?v=2"><meta property="og:type" content="article"><meta property="og:title" content="Tangent | BBOTI #1 - Names: DNS"><meta property="og:description" content="A beginner-friendly introduction to DNS, how domain names resolve to IP addresses, and why DNS failures can affect services."><meta property="og:url" content="https://codingatmyjob.github.io/articles/bboti-01-names-dns/"><meta property="og:image" content="https://codingatmyjob.github.io/images/cover/dns.gif"><meta property="og:image:alt" content="Tangent site preview"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Tangent | BBOTI #1 - Names: DNS"><meta name="twitter:description" content="A beginner-friendly introduction to DNS, how domain names resolve to IP addresses, and why DNS failures can affect services."><meta name="twitter:image" content="https://codingatmyjob.github.io/images/cover/dns.gif"><script>
+      const colorScheme = window.matchMedia('(prefers-color-scheme: dark)')
+      const tabIcon = document.getElementById('tab-icon')
+      const appleTouchIcon = document.getElementById('apple-touch-icon')
+      const appManifest = document.getElementById('app-manifest')
+      const lightAssets = [tabIcon.href, appleTouchIcon.href, appManifest.href]
+      const updateThemeAssets = () => {
+        const useDarkAssets = colorScheme.matches
+        tabIcon.href = useDarkAssets ? tabIcon.dataset.darkSrc : lightAssets[0]
+        appleTouchIcon.href = useDarkAssets ? appleTouchIcon.dataset.darkSrc : lightAssets[1]
+        appManifest.href = useDarkAssets ? appManifest.dataset.darkSrc : lightAssets[2]
+      }
+      updateThemeAssets()
+      if (typeof colorScheme.addEventListener === 'function') colorScheme.addEventListener('change', updateThemeAssets)
+      else colorScheme.addListener(updateThemeAssets)
+
+      try {
+        const savedTheme = localStorage.getItem('theme')
+        document.documentElement.dataset.theme = savedTheme || (colorScheme.matches ? 'dark' : 'light')
+      } catch {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script><link rel="stylesheet" href="/_astro/SiteLayout.B6wBhu2F.css"></head><body class="article-open article-page"><div id="binary-bg" aria-hidden="true"></div><script type="module">var e=document.getElementById(`binary-bg`),t=window.matchMedia(`(prefers-reduced-motion: reduce)`);if(e){let n=()=>{let n=t.matches?0:Math.min(60,Math.floor(window.innerWidth/24));for(;e.childElementCount>n;)e.lastElementChild?.remove();let r=document.createDocumentFragment();for(let t=e.childElementCount;t<n;t++){let e=document.createElement(`span`),t=12+Math.random()*24;e.textContent=Math.random()<.5?`0`:`1`,e.style.left=`${Math.random()*100}%`,e.style.fontSize=`${9+Math.random()*23}px`,e.style.animationDuration=`${t}s`,e.style.animationDelay=`${-Math.random()*t}s`,r.append(e)}e.append(r)};n(),window.addEventListener(`resize`,n),t.addEventListener(`change`,n)}</script><div class="container"><header class="site-header"><button class="menu-toggle" type="button" aria-label="Toggle menu" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path></svg></button><a class="site-brand" href="/" aria-label="Tangent home"><img class="site-brand-logo site-brand-logo-dark" src="/images/tangent-logo-color-on-navy.svg" alt="" aria-hidden="true"><img class="site-brand-logo site-brand-logo-light" src="/images/tangent-logo-color.svg" alt="" aria-hidden="true"></a><div class="header-controls"><button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false"><svg class="theme-toggle-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2m10-10h-2M4 12H2m17-7-1.4 1.4M6.4 17.6 5 19m14 0-1.4-1.4M6.4 6.4 5 5"></path></svg><svg class="theme-toggle-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg></button></div></header><aside class="sidebar" id="sidebar"><div class="sidebar-overlay" data-sidebar-close></div><div class="sidebar-content"><nav class="sidebar-nav" aria-label="Main navigation"><div class="sidebar-top"><button class="sidebar-close-toggle" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path></svg></button><a class="sidebar-brand" href="/" aria-label="Tangent home"><img class="sidebar-brand-icon sidebar-brand-icon-dark" src="/images/tangent-mark-dark.svg" alt=""><img class="sidebar-brand-icon sidebar-brand-icon-light" src="/images/tangent-mark.svg" alt=""></a><div class="sidebar-divider"></div><a class="sidebar-item" href="/"><svg class="sidebar-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"></path></svg>Home</a><a class="sidebar-item" href="/sidebar/About/"><svg class="sidebar-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"></path></svg>About Me</a><a class="sidebar-item" href="/sidebar/status-hub/"><svg class="sidebar-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm8 0h8v-9h-8v9zm0-16v5h8V4h-8z"></path></svg>Status Hub</a><a class="sidebar-item" href="/catalog/all/">All Articles</a><a class="sidebar-item" href="/catalog/certs/">Certifications</a><a class="sidebar-item" href="/catalog/demos/">Demos</a><a class="sidebar-item" href="/catalog/htb/">HTB Writeups</a><a class="sidebar-item" href="/catalog/bboti/">BBOTI</a></div><div class="sidebar-bottom"><div class="sidebar-divider"></div><span class="sidebar-section-label">Modified: <time datetime="2026-12-12T00:46:54.000Z">Dec 12, 2026 00:46Z</time></span><span class="sidebar-section-label">Latest commit: <a class="sidebar-update-link" href="https://github.com/codingatmyjob/codingatmyjob.github.io/commits/" target="_blank" rel="noopener noreferrer">History</a></span></div></nav></div></aside><script type="module" src="/_astro/_slug_.astro_astro_type_script_index_0_lang.BLBdUx1M.js"></script><div class="main-content"><style>
+        .dns-demo {
+            margin: 24px 0 30px;
+            padding: 20px;
+            border: 1px solid var(--demo-panel-border);
+            border-radius: var(--demo-panel-radius);
+            background: var(--demo-panel-bg);
+            color: var(--demo-text);
+        }
+        .dns-demo h4 {
+            margin: 20px 0 10px;
+            color: var(--text-primary);
+            font-size: 16px;
+        }
+        .dns-demo p {
+            color: var(--demo-text);
+        }
+        .dns-demo .dns-demo-controls {
+            display: grid;
+            gap: 12px;
+            margin: 16px 0 10px;
+        }
+        .dns-demo .dns-demo-field {
+            display: grid;
+            gap: 6px;
+            min-width: 0;
+            color: var(--demo-text);
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .dns-demo .dns-demo-url-row,
+        .dns-demo .dns-demo-options {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+        }
+        .dns-demo .dns-demo-url-row > button,
+        .dns-demo .dns-demo-options > button {
+            width: 9rem;
+            max-width: 100%;
+            justify-self: end;
+            height: 48px;
+            min-height: 48px;
+            padding: 10px 12px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        #article-view article .dns-demo .dns-demo-control {
+            font-family: inherit;
+            font-size: var(--control-label-size);
+            font-weight: var(--control-label-weight);
+            line-height: 1.2;
+        }
+        #article-view article .dns-demo input[type="text"],
+        #article-view article .dns-demo select {
+            width: 100%;
+            height: 48px;
+            min-height: 48px;
+            border: 1px solid var(--control-border);
+            border-radius: var(--control-radius);
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        #article-view article .dns-demo input[type="text"] {
+            padding: 12px 16px;
+            background: var(--field-bg, var(--control-bg));
+            font-size: 15px;
+            font-weight: 400;
+            line-height: 20px;
+        }
+        #article-view article .dns-demo select {
+            padding: 10px 36px 10px 12px;
+            background: var(--button-bg);
+            appearance: none;
+        }
+        .dns-demo .dns-demo-scenario-wrap {
+            position: relative;
+            display: block;
+        }
+        .dns-demo .dns-demo-options .dns-demo-field {
+            min-width: 0;
+        }
+        #article-view article .dns-demo .dns-demo-scenario-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 48px;
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1px solid var(--control-border);
+            border-radius: var(--control-radius);
+            background: var(--button-bg);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: var(--control-label-size);
+            font-weight: var(--control-label-weight);
+            text-align: left;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+        #article-view article .dns-demo .dns-demo-scenario-toggle:hover:not(:disabled) {
+            background: var(--control-bg-hover);
+        }
+        #article-view article .dns-demo .dns-demo-scenario-toggle[aria-expanded="true"] {
+            border-bottom-left-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+        #article-view article .dns-demo .dns-demo-scenario-dropdown {
+            left: 0;
+            width: 100%;
+            min-width: 0;
+            padding: 4px;
+        }
+        #article-view article .dns-demo button.dns-demo-control {
+            min-height: 48px;
+            padding: 10px 12px;
+            border: 1px solid var(--control-border);
+            border-radius: var(--control-radius);
+            background: var(--button-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+        .dns-demo button:hover:not(:disabled):not(.dns-demo-part) {
+            background: var(--demo-control-hover);
+        }
+        .dns-demo button:focus-visible {
+            outline: 3px solid var(--demo-focus-ring);
+            outline-offset: 2px;
+        }
+        #article-view article .dns-demo input:focus-visible,
+        #article-view article .dns-demo select:focus-visible {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 26%, transparent);
+            outline: none;
+        }
+        .dns-demo button:disabled {
+            cursor: wait;
+            opacity: 0.65;
+        }
+        #article-view article .dns-demo button.dns-demo-action {
+            border-color: var(--control-selected-bg);
+            background: var(--control-selected-bg);
+            color: var(--control-selected-ink);
+            font-weight: 600;
+        }
+        #article-view article .dns-demo button.dns-demo-action:hover:not(:disabled) {
+            border-color: var(--control-selected-bg);
+            background: var(--control-selected-bg);
+            color: var(--control-selected-ink);
+            filter: none;
+        }
+        .dns-demo .dns-demo-name-parts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            justify-content: flex-start;
+            width: 20rem;
+            max-width: 100%;
+            gap: 6px;
+            padding: 2px;
+        }
+        #article-view article .dns-demo .dns-demo-part {
+            display: flex;
+            flex: 0 1 auto;
+            width: fit-content;
+            max-width: 100%;
+            min-width: 0;
+            min-height: 48px;
+            align-items: center;
+            justify-content: center;
+            padding: 8px 12px;
+            border: 1px solid var(--control-border);
+            border-radius: var(--control-radius);
+            background: var(--control-bg);
+            color: var(--text-primary);
+            cursor: pointer;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;
+            font-size: clamp(10px, 3vw, 12px);
+            font-weight: 600;
+            line-height: 1.15;
+            overflow-wrap: anywhere;
+            text-align: center;
+            transition: transform 0.15s ease, border-color 0.15s ease;
+        }
+        #article-view article .dns-demo .dns-demo-part:hover:not(:disabled) {
+            background: var(--control-bg-hover);
+            transform: translateY(-1px);
+        }
+        #article-view article .dns-demo .dns-demo-part[aria-pressed="true"] {
+            border-color: var(--accent);
+        }
+        .dns-demo .dns-demo-part-detail {
+            min-height: 1.5em;
+            margin: 10px 0 0;
+        }
+        .dns-demo .dns-demo-steps {
+            display: grid;
+            gap: 14px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .dns-demo .dns-demo-step {
+            position: relative;
+            display: grid;
+            grid-template-columns: 42px minmax(0, 1fr);
+            gap: 12px;
+            margin: 0;
+            padding: 10px 12px;
+            border: 1px solid var(--demo-panel-border);
+            border-radius: 8px;
+            background: color-mix(in srgb, var(--demo-control-bg) 35%, var(--demo-panel-bg));
+        }
+        .dns-demo .dns-demo-step-icon {
+            display: grid;
+            width: 40px;
+            height: 40px;
+            align-self: center;
+            place-items: center;
+            border: 1px solid #555;
+            border-radius: 8px;
+            background: #111;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .dns-demo .dns-demo-step-icon svg {
+            width: 25px;
+            height: 25px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 1.7;
+        }
+        .dns-demo .dns-demo-step-content {
+            min-width: 0;
+        }
+        .dns-demo .dns-demo-step-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        .dns-demo .dns-demo-step-heading strong {
+            color: var(--text-primary);
+        }
+        .dns-demo .dns-demo-step-state {
+            color: var(--demo-muted);
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        .dns-demo .dns-demo-step-detail {
+            margin: 4px 0 0;
+            color: var(--demo-muted);
+            font-size: 13px;
+        }
+        .dns-demo .dns-demo-cache-status {
+            margin: 5px 0 0;
+            color: var(--demo-muted);
+            font-size: 12px;
+            font-variant-numeric: tabular-nums;
+        }
+        .dns-demo .dns-demo-step[data-state="active"] {
+            border-color: var(--demo-accent);
+        }
+        .dns-demo .dns-demo-step[data-state="done"] .dns-demo-step-icon {
+            border-color: var(--demo-accent);
+        }
+        .dns-demo .dns-demo-step[data-state="error"] {
+            border-color: #bd5555;
+        }
+        .dns-demo .dns-demo-step[data-state="error"] .dns-demo-step-icon {
+            border-color: #bd5555;
+            color: #bd5555;
+        }
+        .dns-demo .dns-demo-step[data-state="skipped"] {
+            opacity: 0.7;
+        }
+        .dns-demo .dns-demo-input-error {
+            margin: 8px 0;
+            color: #bd5555;
+            font-size: 13px;
+        }
+        @media (max-width: 600px) {
+            .dns-demo {
+                padding: 15px;
+            }
+            .dns-demo .dns-demo-url-row,
+            .dns-demo .dns-demo-options {
+                align-items: stretch;
+            }
+        }
+    </style><div id="article-view"><div class="article-frame"><div><main class="article-container"><div class="article-home-nav"><a class="article-home-btn" data-catalog-return="/" hidden><span class="article-home-btn-icon" aria-hidden="true">&larr;</span><span data-catalog-return-label></span></a><div class="article-nav-actions"><button type="button" class="article-share-btn article-vote-btn" data-article-vote data-api-url="https://tangent-votes.codingatmyjob.workers.dev/votes" data-slug="bboti-01-names-dns" aria-label="Upvote article" title="Upvote article" aria-pressed="false" hidden><svg class="article-share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10H3v11h4zM7 10l5-7a3 3 0 0 1 2 4l-1 3h6a2 2 0 0 1 2 2.4l-1.3 7a2 2 0 0 1-2 1.6H7"></path></svg><span class="article-vote-count" aria-hidden="true" hidden></span></button><button type="button" class="article-share-btn" aria-label="Share article" data-share-title="BBOTI #1 - Names: DNS" data-share-description="A beginner-friendly introduction to DNS, how domain names resolve to IP addresses, and why DNS failures can affect services." data-share-url="https://codingatmyjob.github.io/articles/bboti-01-names-dns/"><svg class="article-share-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg><span class="article-share-btn-text">Share</span></button></div></div>
+        <h1>BBOTI #1 - Names: DNS</h1>
+        <div class="meta">
+            <time datetime="2026-12-11">December 11, 2026</time><span class="article-byline-separator" aria-hidden="true"> &#183; </span><span class="article-byline-time">8 min read</span>
+        </div>
+        <div class="tags">
+            <span class="tag">Notes</span><span class="tag">BBOTI</span><span class="tag">DNS</span><span class="tag">Networking</span>
+        </div>
+
+        <article>
+            <h2>Why the internet needs names</h2>
+            <p>People are good at remembering names, not long strings of numbers. When you visit a website, you type a name such as <code>example.com</code>. The computers carrying your request use Internet Protocol (IP) addresses to identify where that service can be reached. The Domain Name System (DNS) helps look up the information that connects the name to an address.</p>
+            <p>DNS is often compared to a phonebook: you look up a familiar name to find a number. The comparison is useful, but DNS is not one giant list stored in one place. It is a distributed system, with different parts responsible for different levels of the naming hierarchy. A name can also have more than one record or address, depending on how a service is configured.</p>
+
+            <h2>What is a domain name?</h2>
+            <p>Consider the name <code>www.example.com</code>. It is made of labels separated by dots, and those labels are read from right to left:</p>
+            <ul>
+                <li><code>.com</code> is the top-level domain, or TLD.</li>
+                <li><code>example</code> is the name registered under that TLD.</li>
+                <li><code>www</code> is a subdomain, which can identify a particular service or host within the domain.</li>
+            </ul>
+            <p>DNS follows this same hierarchy. The servers responsible for one level can direct a lookup toward the servers responsible for the next. The trailing dot sometimes shown after a complete name represents the root of the DNS hierarchy; browsers normally leave it out.</p>
+            <p>DNS can store several kinds of information, called records. This article focuses on the records used to find IP addresses. Other records help direct email and provide information about a domain.</p>
+
+            <h2>How a DNS lookup works</h2>
+            <p>When you enter a website name, your browser needs an IP address before it can connect to the site. Here is a simplified lookup for <code>www.example.com</code>, assuming the answer is not already cached:</p>
+            <ol>
+                <li><strong>Your device checks for a recent answer.</strong> If it has one, it can reuse it and skip most of the lookup.</li>
+                <li><strong>Your device asks a recursive resolver.</strong> This is a DNS service, often provided by an internet provider or another DNS provider. It looks up the answer on your device's behalf.</li>
+                <li><strong>The resolver asks a root nameserver where to look next.</strong> The root points it toward the nameservers for the relevant TLD, such as <code>.com</code>.</li>
+                <li><strong>The resolver asks the TLD nameserver.</strong> The <code>.com</code> nameserver points it toward the authoritative nameserver for <code>example.com</code>.</li>
+                <li><strong>The authoritative nameserver provides the requested record.</strong> It holds the DNS information for the domain, such as an IPv4 or IPv6 address for the requested name.</li>
+                <li><strong>The answer returns to your device.</strong> The browser can then use the address to connect to the website.</li>
+            </ol>
+            <p>The root and TLD nameservers usually point the resolver toward the next place to ask; they do not normally provide the website's final address themselves. The authoritative nameserver is the source for the domain's records. The resolver then passes the answer back to your device.</p>
+            <p>DNS lookup only helps find a destination. It does not send the webpage itself or guarantee that the server at that address is working. Once the browser has an address, it makes a separate connection to request the page.</p>
+
+            <h2 id="dns-demo-title">Explore a DNS lookup</h2>
+            <p>Enter a URL and follow a simulated lookup. No network request is made.</p>
+            <section class="dns-demo" id="dns-demo" aria-labelledby="dns-demo-title">
+                <form id="dns-demo-form" class="dns-demo-controls" novalidate>
+                    <div class="dns-demo-url-row">
+                        <label class="dns-demo-field" for="dns-demo-url">
+                            <span>Website URL</span>
+                            <input class="dns-demo-control" id="dns-demo-url" name="url" type="text" inputmode="url" autocomplete="url" value="https://www.example.com/" required>
+                        </label>
+                            <button class="dns-demo-control dns-demo-action" type="submit">Run lookup</button>
+                    </div>
+                    <div class="dns-demo-options">
+                        <div class="dns-demo-field">
+                            <span id="dns-demo-scenario-label">Scenario</span>
+                            <span class="dns-demo-scenario-wrap">
+                                <input id="dns-demo-scenario" name="scenario" type="hidden" value="normal">
+                                <button class="dns-demo-control dns-demo-scenario-toggle" id="dns-demo-scenario-toggle" type="button" role="combobox" aria-labelledby="dns-demo-scenario-label dns-demo-scenario-value" aria-haspopup="listbox" aria-expanded="false" aria-controls="dns-demo-scenario-options">
+                                    <span id="dns-demo-scenario-value">Typical lookup</span>
+                                    <svg class="dropdown-arrow arrow-down" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 9 1 4h10z" /></svg>
+                                </button>
+                                <div class="sort-dropdown dns-demo-scenario-dropdown" id="dns-demo-scenario-options" role="listbox" aria-labelledby="dns-demo-scenario-label" hidden>
+                                    <div class="sort-options-list">
+                                        <button class="sort-option active" type="button" role="option" data-scenario="normal" aria-selected="true" tabindex="-1">Typical lookup</button>
+                                        <button class="sort-option" type="button" role="option" data-scenario="missing" aria-selected="false" tabindex="-1">DNS record not found</button>
+                                        <button class="sort-option" type="button" role="option" data-scenario="resolver" aria-selected="false" tabindex="-1">Resolver unavailable</button>
+                                        <button class="sort-option" type="button" role="option" data-scenario="website" aria-selected="false" tabindex="-1">Website unavailable</button>
+                                    </div>
+                                </div>
+                            </span>
+                        </div>
+                        <button class="dns-demo-control dns-demo-action" id="dns-demo-clear-cache" type="button">Clear cache</button>
+                    </div>
+                </form>
+                <p class="dns-demo-input-error" id="dns-demo-input-error" role="alert" hidden></p>
+
+                <h4>Hostname anatomy</h4>
+                <div class="dns-demo-name-parts" id="dns-demo-name-parts" aria-label="Parts of the hostname"></div>
+                <p class="dns-demo-part-detail" id="dns-demo-part-detail" aria-live="polite">Run a lookup to explore the hostname's parts.</p>
+
+                <h4>Resolution path</h4>
+                <ol class="dns-demo-steps" aria-label="Simulated DNS resolution path">
+                    <li class="dns-demo-step" id="dns-demo-step-device" data-state="waiting">
+                        <div class="dns-demo-step-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="4" y="4" width="20" height="15" rx="2"></rect><path d="M2.5 23h23l-2-3H4.5z"></path></svg></div>
+                        <div class="dns-demo-step-content">
+                            <div class="dns-demo-step-heading"><strong>Device cache</strong><span class="dns-demo-step-state" aria-live="polite">Waiting</span></div>
+                            <p class="dns-demo-step-detail">The browser checks for a recent answer.</p>
+                            <p class="dns-demo-cache-status" id="dns-demo-cache-status" aria-live="off">Cache empty.</p>
+                        </div>
+                    </li>
+                    <li class="dns-demo-step" id="dns-demo-step-resolver" data-state="waiting">
+                        <div class="dns-demo-step-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="4" y="3" width="20" height="7" rx="1.5"></rect><rect x="4" y="11.5" width="20" height="7" rx="1.5"></rect><rect x="4" y="20" width="20" height="5" rx="1.5"></rect><path d="M7 6.5h.1M7 15h.1M7 22.5h.1"></path></svg></div>
+                        <div class="dns-demo-step-content">
+                            <div class="dns-demo-step-heading"><strong>Recursive resolver</strong><span class="dns-demo-step-state" aria-live="polite">Waiting</span></div>
+                            <p class="dns-demo-step-detail">The resolver looks up the name on the device's behalf.</p>
+                        </div>
+                    </li>
+                    <li class="dns-demo-step" id="dns-demo-step-root" data-state="waiting">
+                        <div class="dns-demo-step-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="10"></circle><path d="M4.5 14h19M14 4c3 3 4.5 6.3 4.5 10S17 21 14 24M14 4c-3 3-4.5 6.3-4.5 10S11 21 14 24"></path></svg></div>
+                        <div class="dns-demo-step-content">
+                            <div class="dns-demo-step-heading"><strong>Root nameserver</strong><span class="dns-demo-step-state" aria-live="polite">Waiting</span></div>
+                            <p class="dns-demo-step-detail">The root points toward the relevant top-level domain.</p>
+                        </div>
+                    </li>
+                    <li class="dns-demo-step" id="dns-demo-step-tld" data-state="waiting">
+                        <div class="dns-demo-step-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M5 5h18v18H5zM5 10h18M10 5v5M18 5v5M9 15h10M9 19h6"></path></svg></div>
+                        <div class="dns-demo-step-content">
+                            <div class="dns-demo-step-heading"><strong>TLD nameserver</strong><span class="dns-demo-step-state" aria-live="polite">Waiting</span></div>
+                            <p class="dns-demo-step-detail">The TLD points toward the domain's authoritative nameserver.</p>
+                        </div>
+                    </li>
+                    <li class="dns-demo-step" id="dns-demo-step-authority" data-state="waiting">
+                        <div class="dns-demo-step-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="4" y="3" width="20" height="7" rx="1.5"></rect><rect x="4" y="11.5" width="20" height="7" rx="1.5"></rect><rect x="4" y="20" width="20" height="5" rx="1.5"></rect><path d="M7 6.5h.1M7 15h.1M7 22.5h.1"></path></svg></div>
+                        <div class="dns-demo-step-content">
+                            <div class="dns-demo-step-heading"><strong>Authoritative nameserver</strong><span class="dns-demo-step-state" aria-live="polite">Waiting</span></div>
+                            <p class="dns-demo-step-detail">This server provides the domain's requested DNS record.</p>
+                        </div>
+                    </li>
+                    <li class="dns-demo-step" id="dns-demo-step-answer" data-state="waiting">
+                        <div class="dns-demo-step-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M23 14H6m7-7-7 7 7 7"></path></svg></div>
+                        <div class="dns-demo-step-content">
+                            <div class="dns-demo-step-heading"><strong>Address returns to device</strong><span class="dns-demo-step-state" aria-live="polite">Waiting</span></div>
+                            <p class="dns-demo-step-detail">The resolver sends the answer back to the browser.</p>
+                        </div>
+                    </li>
+                    <li class="dns-demo-step" id="dns-demo-step-website" data-state="waiting">
+                        <div class="dns-demo-step-icon" aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="4" y="3" width="20" height="7" rx="1.5"></rect><rect x="4" y="11.5" width="20" height="7" rx="1.5"></rect><rect x="4" y="20" width="20" height="5" rx="1.5"></rect><path d="M7 6.5h.1M7 15h.1M7 22.5h.1"></path></svg></div>
+                        <div class="dns-demo-step-content">
+                            <div class="dns-demo-step-heading"><strong>Website server</strong><span class="dns-demo-step-state" aria-live="polite">Waiting</span></div>
+                            <p class="dns-demo-step-detail">The browser tries to connect to the address it received.</p>
+                        </div>
+                    </li>
+                </ol>
+                <noscript><p>JavaScript is required to run this interactive simulation.</p></noscript>
+            </section>
+
+            <h2>What gets cached?</h2>
+            <p>DNS answers are often cached, or kept temporarily, by your device and by recursive resolvers. If someone asks for the same name again while a valid answer is cached, the resolver can return it quickly instead of repeating the full lookup. This saves time and reduces repeated work across the DNS system.</p>
+            <p>Each record has a time to live (TTL), which tells caches how long they may reuse that answer. For example, a TTL of 300 seconds is five minutes. After that time, a resolver should look up a fresh answer before reusing the record.</p>
+            <p>This means changing a DNS record does not necessarily change what every user sees immediately. A resolver may continue using an older answer until its cache period ends, while another resolver may already have the new one. Updates become visible over time as cached answers expire and are refreshed.</p>
+
+            <h2>The AWS US-East-1 Region DNS Outage</h2>
+            <p>DNS is so routine that it is easy to notice only when it stops working. The October 2025 AWS US-East-1 outage was a regional AWS outage triggered by a DNS failure, making a naming problem look like a database failure:</p>
+            <ol>
+                <li><strong>DynamoDB relied on a regional hostname.</strong> The managed database service used <code>dynamodb.us-east-1.amazonaws.com</code> to direct applications to a fleet of load balancers, rather than one fixed server.</li>
+                <li><strong>The DNS automation produced a bad plan.</strong> A delayed DNS Enactor applied an older plan over a newer one. Cleanup then deleted that older plan, removing the IP addresses from the regional endpoint.</li>
+                <li><strong>The endpoint stopped resolving.</strong> Because the active plan had been deleted, later DNS updates could not be applied. Applications and AWS services could no longer resolve the hostname or establish new connections to DynamoDB.</li>
+                <li><strong>The impact continued after the database recovered.</strong> Replicas in other Regions remained available, but replication to and from US-East-1 fell behind. AWS restored the DNS information, after which customers could resolve the endpoint and reconnect.</li>
+            </ol>
+            <p>Restoring the DNS records solved the initial name-lookup problem, but it did not instantly return every dependent system to normal. Some systems had accumulated backlog or needed to reconnect, creating additional delays.</p>
+
+            <h2>References</h2>
+            <ul>
+                <li><a class="article-link" href="https://www.cloudflare.com/learning/dns/what-is-dns/" target="_blank" rel="noopener noreferrer">Cloudflare Learning Center: What is DNS?</a></li>
+                <li><a class="article-link" href="https://www.ibm.com/think/topics/dns" target="_blank" rel="noopener noreferrer">IBM Think: What is DNS?</a></li>
+                <li><a class="article-link" href="https://aws.amazon.com/message/101925/" target="_blank" rel="noopener noreferrer">AWS: Summary of the Amazon DynamoDB Service Disruption</a></li>
+                <li><a class="article-link" href="https://medium.com/@tahirbalarabe2/complete-analysis-of-the-aws-us-east-1-service-disruption-and-dns-failure-299cbaa1f782" target="_blank" rel="noopener noreferrer">Tahir: Complete Analysis of the AWS US-EAST-1 Service Disruption and DNS Failure</a></li>
+                <li><a class="article-link" href="https://www.youtube.com/watch?v=72snZctFFtA" target="_blank" rel="noopener noreferrer">DNS Explained - DNS Made Easy Videos</a></li>
+            </ul>
+        </article>
+    </main></div><div class="article-runtime-scripts"><script>
+        (function () {
+            const form = document.getElementById('dns-demo-form');
+            if (!form) return;
+
+            const urlInput = document.getElementById('dns-demo-url');
+            const scenarioInput = document.getElementById('dns-demo-scenario');
+            const scenarioToggle = document.getElementById('dns-demo-scenario-toggle');
+            const scenarioWrap = scenarioToggle.parentElement;
+            const scenarioMenu = document.getElementById('dns-demo-scenario-options');
+            const scenarioValue = document.getElementById('dns-demo-scenario-value');
+            const scenarioArrow = scenarioToggle.querySelector('.dropdown-arrow');
+            const scenarioOptions = Array.from(scenarioMenu.querySelectorAll('[data-scenario]'));
+            const clearCacheButton = document.getElementById('dns-demo-clear-cache');
+            const runButton = form.querySelector('[type="submit"]');
+            const inputError = document.getElementById('dns-demo-input-error');
+            const cacheStatus = document.getElementById('dns-demo-cache-status');
+            const nameParts = document.getElementById('dns-demo-name-parts');
+            const partDetail = document.getElementById('dns-demo-part-detail');
+            const ttlSeconds = 20;
+            const stepIds = ['device', 'resolver', 'root', 'tld', 'authority', 'answer', 'website'];
+            const stepLabels = { waiting: 'Waiting', active: 'In progress', done: 'Complete', error: 'Failed', skipped: 'Skipped' };
+            const delay = (duration) => new Promise((resolve) => window.setTimeout(resolve, duration));
+            let cacheEntry = null;
+            let cacheTimer = null;
+            let runId = 0;
+            let currentHostname = 'www.example.com';
+
+            function setStep(id, state, detail) {
+                const step = document.getElementById(`dns-demo-step-${id}`);
+                if (!step) return;
+                step.dataset.state = state;
+                step.querySelector('.dns-demo-step-state').textContent = stepLabels[state];
+                step.querySelector('.dns-demo-step-detail').textContent = detail;
+            }
+
+            function resetSteps() {
+                stepIds.forEach((id) => {
+                    const step = document.getElementById(`dns-demo-step-${id}`);
+                    step.dataset.state = 'waiting';
+                    step.querySelector('.dns-demo-step-state').textContent = stepLabels.waiting;
+                    step.querySelector('.dns-demo-step-detail').textContent = 'Waiting for this step.';
+                });
+            }
+
+            async function visitStep(id, detail, currentRun, finalState) {
+                if (currentRun !== runId) return false;
+                setStep(id, 'active', detail);
+                await delay(420);
+                if (currentRun !== runId) return false;
+                setStep(id, finalState || 'done', detail);
+                return true;
+            }
+
+            function skipSteps(ids, reason) {
+                ids.forEach((id) => setStep(id, 'skipped', reason));
+            }
+
+            function parseHostname(value) {
+                const input = value.trim();
+                if (!input) throw new Error('Enter a website URL or domain name.');
+                if (/^[a-z][a-z\d+.-]*:\/\//i.test(input) && !/^https?:\/\//i.test(input)) {
+                    throw new Error('Use a website URL that starts with http:// or https://.');
+                }
+
+                let url;
+                try {
+                    url = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`);
+                } catch {
+                    throw new Error('Enter a valid website URL or domain name.');
+                }
+                if (url.username || url.password) throw new Error('Remove the username and password from the URL.');
+
+                const hostname = url.hostname.toLowerCase().replace(/\.$/, '');
+                const labels = hostname.split('.');
+                const labelPattern = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+                const isIpv4 = /^(?:\d{1,3}\.){3}\d{1,3}$/.test(hostname);
+                if (isIpv4 || hostname.length > 253 || labels.length < 2 || labels.some((label) => !labelPattern.test(label))) {
+                    throw new Error('Enter a domain name with at least two labels, such as www.example.com.');
+                }
+                return hostname;
+            }
+
+            function describePart(role, label, baseDomain) {
+                if (role === 'root') return 'The root is the top of the DNS hierarchy. It is represented by a final dot, which is usually left off when people type a name.';
+                if (role === 'tld') return `.${label} is the top-level domain (TLD), the rightmost label in this simplified example.`;
+                if (role === 'domain') return `${label} is the label directly before the TLD. Together, these labels form ${baseDomain}.`;
+                return `${label} is a subdomain label to the left of ${baseDomain}. It can identify a particular service or host.`;
+            }
+
+            function renderNameParts(hostname) {
+                const labels = hostname.split('.');
+                const baseDomain = labels.slice(-2).join('.');
+                nameParts.replaceChildren();
+
+                labels.forEach((label, index) => {
+                    const role = index === labels.length - 1
+                        ? 'tld'
+                        : index === labels.length - 2 ? 'domain' : 'subdomain';
+                    const roleLabel = role === 'tld' ? 'Top-level domain' : role === 'domain' ? 'Domain' : 'Subdomain';
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'dns-demo-part';
+                    button.dataset.role = role;
+                    button.dataset.label = label;
+                    button.setAttribute('aria-pressed', 'false');
+                    button.setAttribute('aria-label', `${label}: ${roleLabel}`);
+                    button.textContent = label;
+                    nameParts.appendChild(button);
+                });
+
+                const rootButton = document.createElement('button');
+                rootButton.type = 'button';
+                rootButton.className = 'dns-demo-part';
+                rootButton.dataset.role = 'root';
+                rootButton.dataset.label = '.';
+                rootButton.setAttribute('aria-pressed', 'false');
+                rootButton.setAttribute('aria-label', 'Root: top of the DNS hierarchy');
+                rootButton.textContent = '.';
+                nameParts.appendChild(rootButton);
+                partDetail.textContent = 'Select a hostname part to see its role.';
+            }
+
+            function updateCacheStatus() {
+                if (!cacheEntry) {
+                    cacheStatus.textContent = 'Cache empty.';
+                    return;
+                }
+                const remaining = Math.ceil((cacheEntry.expiresAt - Date.now()) / 1000);
+                if (remaining <= 0) {
+                    expireCache();
+                    return;
+                }
+                cacheStatus.textContent = `${cacheEntry.hostname}: ${remaining}s remaining.`;
+            }
+
+            function expireCache() {
+                cacheEntry = null;
+                if (cacheTimer) window.clearInterval(cacheTimer);
+                cacheTimer = null;
+                cacheStatus.textContent = 'Cache expired.';
+            }
+
+            function storeCache(hostname, address) {
+                cacheEntry = { hostname, address, expiresAt: Date.now() + ttlSeconds * 1000 };
+                if (cacheTimer) window.clearInterval(cacheTimer);
+                cacheTimer = window.setInterval(updateCacheStatus, 1000);
+                updateCacheStatus();
+            }
+
+            function setBusy(busy) {
+                form.querySelectorAll('input, select, button').forEach((control) => {
+                    control.disabled = busy;
+                });
+                runButton.textContent = busy ? 'Running…' : 'Run lookup';
+            }
+
+            function setScenarioMenuOpen(open, focusSelected = false) {
+                scenarioMenu.hidden = !open;
+                scenarioToggle.setAttribute('aria-expanded', String(open));
+                scenarioArrow.classList.toggle('arrow-up', open);
+                scenarioArrow.classList.toggle('arrow-down', !open);
+                if (open && focusSelected) {
+                    const selected = scenarioOptions.find((option) => option.getAttribute('aria-selected') === 'true');
+                    if (selected) selected.focus();
+                }
+            }
+
+            function selectScenario(option) {
+                scenarioInput.value = option.dataset.scenario;
+                scenarioValue.textContent = option.textContent;
+                scenarioOptions.forEach((item) => {
+                    const selected = item === option;
+                    item.classList.toggle('active', selected);
+                    item.setAttribute('aria-selected', String(selected));
+                });
+                setScenarioMenuOpen(false);
+                scenarioToggle.focus();
+            }
+
+            async function simulateLookup(hostname, currentRun) {
+                const scenario = scenarioInput.value;
+                const activeCache = cacheEntry && cacheEntry.hostname === hostname && cacheEntry.expiresAt > Date.now();
+                const cacheHit = Boolean(activeCache);
+                const labels = hostname.split('.');
+                const tld = labels[labels.length - 1];
+                const baseDomain = labels.slice(-2).join('.');
+                const sampleAddress = '192.0.2.10';
+
+                if (!(await visitStep('device', cacheHit
+                    ? `Cache hit: reuse the saved sample address for ${hostname}.`
+                    : `No unexpired answer for ${hostname}; continue the lookup.`, currentRun))) return;
+
+                if (cacheHit) {
+                    skipSteps(['resolver', 'root', 'tld', 'authority'], 'Skipped because the device already has a cached answer.');
+                    await visitStep('answer', `The device reuses ${sampleAddress} from its cache.`, currentRun);
+                } else {
+                    if (scenario === 'resolver') {
+                        await visitStep('resolver', 'The configured resolver does not respond in this scenario.', currentRun, 'error');
+                        skipSteps(['root', 'tld', 'authority', 'answer', 'website'], 'The resolver did not continue the lookup.');
+                        return;
+                    }
+
+                    if (!(await visitStep('resolver', `The resolver receives a request for ${hostname}; its cache has no answer.`, currentRun))) return;
+                    if (!(await visitStep('root', `The resolver asks where to find nameservers for .${tld}.`, currentRun))) return;
+                    if (!(await visitStep('tld', `The .${tld} nameserver points toward the authority for ${baseDomain}.`, currentRun))) return;
+
+                    if (scenario === 'missing') {
+                        await visitStep('authority', `No address record exists for ${hostname} in this scenario.`, currentRun, 'error');
+                        skipSteps(['answer', 'website'], 'No address was returned to the browser.');
+                        return;
+                    }
+
+                    if (!(await visitStep('authority', `The authoritative nameserver returns an illustrative IPv4 record for ${hostname}.`, currentRun))) return;
+                    if (!(await visitStep('answer', `Sample A record: ${sampleAddress}. This is a documentation-only address, not a real lookup result.`, currentRun))) return;
+                    storeCache(hostname, sampleAddress);
+                }
+
+                if (scenario === 'website') {
+                    await visitStep('website', `DNS provided ${sampleAddress}, but the website does not respond in this scenario.`, currentRun, 'error');
+                    return;
+                }
+
+                if (!(await visitStep('website', `The browser can now try to connect to ${sampleAddress}.`, currentRun))) return;
+            }
+
+            nameParts.addEventListener('click', (event) => {
+                const button = event.target.closest('button[data-role]');
+                if (!button) return;
+                nameParts.querySelectorAll('button[data-role]').forEach((part) => {
+                    part.setAttribute('aria-pressed', String(part === button));
+                });
+                const hostname = currentHostname;
+                const labels = hostname.split('.');
+                const baseDomain = labels.slice(-2).join('.');
+                partDetail.textContent = describePart(button.dataset.role, button.dataset.label, baseDomain);
+            });
+
+            renderNameParts(currentHostname);
+            scenarioToggle.addEventListener('click', () => {
+                setScenarioMenuOpen(scenarioMenu.hidden, scenarioMenu.hidden);
+            });
+            scenarioToggle.addEventListener('keydown', (event) => {
+                if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                    event.preventDefault();
+                    setScenarioMenuOpen(true, true);
+                } else if (event.key === 'Escape' && !scenarioMenu.hidden) {
+                    setScenarioMenuOpen(false);
+                }
+            });
+            scenarioMenu.addEventListener('click', (event) => {
+                const option = event.target.closest('[data-scenario]');
+                if (option) selectScenario(option);
+            });
+            scenarioMenu.addEventListener('keydown', (event) => {
+                const currentOption = event.target.closest('[data-scenario]');
+                const currentIndex = scenarioOptions.indexOf(currentOption);
+                let nextIndex = currentIndex;
+                if (event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % scenarioOptions.length;
+                else if (event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + scenarioOptions.length) % scenarioOptions.length;
+                else if (event.key === 'Home') nextIndex = 0;
+                else if (event.key === 'End') nextIndex = scenarioOptions.length - 1;
+                else if (event.key === 'Escape') {
+                    event.preventDefault();
+                    setScenarioMenuOpen(false);
+                    scenarioToggle.focus();
+                    return;
+                } else {
+                    return;
+                }
+                event.preventDefault();
+                scenarioOptions[nextIndex].focus();
+            });
+            document.addEventListener('click', (event) => {
+                if (!scenarioWrap.contains(event.target)) setScenarioMenuOpen(false);
+            });
+            clearCacheButton.addEventListener('click', () => {
+                expireCache();
+                cacheStatus.textContent = 'Cache cleared.';
+            });
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                setScenarioMenuOpen(false);
+                inputError.hidden = true;
+                inputError.textContent = '';
+                let hostname;
+                try {
+                    hostname = parseHostname(urlInput.value);
+                } catch (error) {
+                    inputError.textContent = error.message;
+                    inputError.hidden = false;
+                    urlInput.focus();
+                    return;
+                }
+
+                currentHostname = hostname;
+                renderNameParts(hostname);
+                resetSteps();
+                setBusy(true);
+                const currentRun = ++runId;
+                simulateLookup(hostname, currentRun)
+                    .catch((error) => {
+                        console.error('DNS lookup simulation failed:', error);
+                        inputError.textContent = 'The simulation encountered an unexpected error. Reload the page and try again.';
+                        inputError.hidden = false;
+                    })
+                    .finally(() => setBusy(false));
+            });
+        })();
+    </script></div></div></div></div><footer class="site-footer"><div class="footer-signoff"><img class="footer-icon footer-icon-dark" src="/images/tangent-mark-dark.svg" alt="" aria-hidden="true"><img class="footer-icon footer-icon-light" src="/images/tangent-mark.svg" alt="" aria-hidden="true"><div><strong>Tangent</strong><div class="copyright">© 2026</div></div></div><div class="social-links"><a href="https://github.com/codingatmyjob/" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.09 3.29 9.4 7.86 10.94.57.1.78-.25.78-.56v-2.02c-3.2.7-3.87-1.55-3.87-1.55-.52-1.3-1.27-1.64-1.27-1.64-1.04-.7.08-.68.08-.68 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.95.1-.74.4-1.24.73-1.53-2.56-.29-5.26-1.28-5.26-5.72 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.14 1.18.91-.25 1.88-.38 2.85-.38s1.94.13 2.85.38c2.18-1.49 3.14-1.18 3.14-1.18.62 1.58.23 2.75.11 3.04.73.81 1.18 1.84 1.18 3.1 0 4.46-2.7 5.42-5.27 5.7.41.35.77 1.04.77 2.1v3.12c0 .31.21.67.79.56A10.51 10.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"></path></svg></a><a href="https://app.hackthebox.com/profile/2578864" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Hack The Box" title="Hack The Box"><svg viewBox="0 0 512 512" fill="currentColor" aria-hidden="true"><path d="M256 0L32 128v256l224 128 224-128V128L256 0zm0 48l176 96v224l-176 96-176-96V144l176-96z"></path></svg></a><a href="https://www.credly.com/users/connor-rasmussen.58b75ec0/badges#credly" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="Credly" title="Credly"><svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0h32a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8V8a8 8 0 0 1 8-8zm25.77 27.04c-.71-.5-1.68-.32-2.18.39-2.14 2.96-5.22 5.57-9.58 5.57s-4.62-7.88-2-13c1.61-3.14 3.87-5.73 5.84-5.72 1.39 0 2.18 1.26 1.8 2.6-.46 1.63-.51 2.72-.51 2.81-.04.96.71 1.77 1.68 1.8.02 0 .04.01.07.01.93 0 1.7-.74 1.74-1.68 0-.03.18-3.31 2.78-6.77.63-.84.39-2.07-.57-2.59-.77-.42-1.75-.14-2.27.56-.15.2-.29.39-.42.59-.14.2-.4.27-.62.17-7.7-3.47-12.07 3.86-13.51 7.23-3 7-3 18 5.62 18 7.22 0 10.63-4.75 12.6-7.79.46-.71.27-1.66-.42-2.14z"></path></svg></a><a href="/rss.xml" class="social-link" aria-label="RSS feed" title="RSS feed"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.18 15.64a2.18 2.18 0 1 1 0 4.36 2.18 2.18 0 0 1 0-4.36zM4 4.44A15.56 15.56 0 0 1 19.56 20h-3.07A12.49 12.49 0 0 0 4 7.51V4.44zm0 6.21a9.35 9.35 0 0 1 9.35 9.35h-3.07A6.28 6.28 0 0 0 4 13.72v-3.07z"></path></svg></a></div></footer></div><button id="scroll-top" class="scroll-top" aria-label="Scroll to top" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"></polyline></svg></button><script type="module" src="/_astro/SiteLayout.astro_astro_type_script_index_0_lang.BN7gfMqJ.js"></script></body></html>

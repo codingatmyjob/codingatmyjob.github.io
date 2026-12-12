@@ -6,8 +6,24 @@
     <atom:link href="https://codingatmyjob.github.io/rss.xml" rel="self" type="application/rss+xml" />
     <description>Cybersecurity and data science projects, interactive demos, technical notes, and experiments on Tangent.</description>
     <language>en-us</language>
-    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
     
+    <item>
+      <title>GitHub Copilot Levels and the Proficiency Badge</title>
+      <link>https://codingatmyjob.github.io/articles/github-copilot-levels-and-the-proficiency-badge/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/github-copilot-levels-and-the-proficiency-badge/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Check your GitHub Copilot proficiency and earn a free badge.</description>
+      <category>Badge</category><category>AI</category><category>Microsoft</category><category>GitHub Copilot</category>
+    </item>
+    <item>
+      <title>BBOTI #1 - Names: DNS</title>
+      <link>https://codingatmyjob.github.io/articles/bboti-01-names-dns/</link>
+      <guid isPermaLink="true">https://codingatmyjob.github.io/articles/bboti-01-names-dns/</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>A beginner-friendly introduction to DNS, how domain names resolve to IP addresses, and why DNS failures can affect services.</description>
+      <category>Notes</category><category>BBOTI</category><category>DNS</category><category>Networking</category>
+    </item>
     <item>
       <title>How I built a Related Articles Recommender</title>
       <link>https://codingatmyjob.github.io/articles/how-i-built-a-related-articles-recommender/</link>
@@ -54,7 +70,7 @@
       <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-passed-azure-ai-fundamentals/</guid>
       <pubDate>Fri, 26 Jun 2026 00:00:00 GMT</pubDate>
       <description>AI-900 review, study resources used, exam-day tips, and upcoming test changes.</description>
-      <category>Cert</category><category>AI</category>
+      <category>Cert</category><category>AI</category><category>Microsoft</category>
     </item>
     <item>
       <title>Traffic Object Detection with TensorFlow.js</title>
@@ -94,7 +110,7 @@
       <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-passed-oci-foundations-associate/</guid>
       <pubDate>Fri, 15 May 2026 00:00:00 GMT</pubDate>
       <description>An OCI Foundations Associate review, and opinions on the Oracle course.</description>
-      <category>Cert</category><category>Cloud</category>
+      <category>Cert</category><category>Cloud</category><category>Oracle</category>
     </item>
     <item>
       <title>Typeahead Demo</title>
@@ -150,7 +166,7 @@
       <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-passed-security-plus/</guid>
       <pubDate>Sun, 26 Oct 2025 00:00:00 GMT</pubDate>
       <description>A Security+ review, glimpse into my study plan, resources used, and testing skills that helped me pass.</description>
-      <category>Cert</category><category>Security</category>
+      <category>Cert</category><category>Security</category><category>CompTIA</category>
     </item>
     <item>
       <title>How I passed CompTIA Network+ N10-009</title>
@@ -158,7 +174,7 @@
       <guid isPermaLink="true">https://codingatmyjob.github.io/articles/how-i-passed-network-plus/</guid>
       <pubDate>Sun, 26 Oct 2025 00:00:00 GMT</pubDate>
       <description>A Network+ review, including study resources used, and exam-day tips that helped me pass.</description>
-      <category>Cert</category><category>Networking</category>
+      <category>Cert</category><category>Networking</category><category>CompTIA</category>
     </item>
   </channel>
 </rss>
