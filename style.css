@@ -2388,7 +2388,6 @@ html[data-theme="light"] .footer-icon-dark {
   gap: 10px;
   min-height: clamp(150px, 22vw, 250px);
   padding: 20px;
-  border: 1px solid var(--article-card-border, var(--border));
   border-radius: 8px;
   background: transparent;
   color: var(--text-primary);
