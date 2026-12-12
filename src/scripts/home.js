@@ -33,9 +33,6 @@ if (featuredShowcase) {
       ${items.length > 1 ? `<div class="feature-picks">${items.slice(1).map((item) => renderFeaturedCard(item, false)).join('')}</div>` : ''}
     `
   }
-  const showFeatured = () => {
-    featuredShowcase.dataset.highlightState = 'ready'
-  }
   const renderFeaturedCard = (item, lead) => {
     const previewGif = item.previewGif ? `${basePath}${item.previewGif}` : ''
     const imageSrc = imageFor(item.imageSrc)
@@ -64,15 +61,44 @@ if (featuredShowcase) {
     })
   }
 
+  const voteTrail = featuredShowcase.querySelector('.feature-loading-votes')
+  const allowMotion = matchMedia('(prefers-reduced-motion: no-preference)')
+  let voteDropTimer
+  const scheduleVoteDrop = () => {
+    voteDropTimer = setTimeout(() => {
+      if (allowMotion.matches) {
+        const particle = document.createElementNS('http://www.w3.org/2000/svg', 'text')
+        particle.setAttribute('x', '36')
+        particle.setAttribute('y', '11')
+        particle.textContent = Math.random() < .7 ? '+1' : '+2'
+        voteTrail.append(particle)
+        const fromX = (Math.random() < .5 ? -1 : 1) * (10 + Math.random() * 18)
+        const fromY = -23 - Math.random() * 12
+        particle.animate([
+          { transform: `translate(${fromX}px, ${fromY}px)`, opacity: 0 },
+          { opacity: 1, offset: .2 },
+          { opacity: 1, offset: .75 },
+          { transform: 'translate(0, 0) scale(.6)', opacity: 0 }
+        ], { duration: 420, easing: 'ease-in' }).onfinish = () => particle.remove()
+      }
+      scheduleVoteDrop()
+    }, 250 + Math.random() * 250)
+  }
+  if (voteTrail && allowMotion.matches) scheduleVoteDrop()
+
+  const minimumLoadingTime = new Promise((resolve) => setTimeout(resolve, 1500))
   fetchVoteTotals(featuredShowcase.dataset.votesApi).then((counts) => {
     const featured = highlightedArticles(articlesData, counts)
     renderFeatured(featured)
     showFeaturedVoteCounts(counts)
-    showFeatured()
   }).catch((error) => {
     console.warn('Could not load highlighted article vote totals:', error)
     renderFeatured(recentArticles(articlesData))
-    showFeatured()
+  }).finally(async () => {
+    await minimumLoadingTime
+    clearTimeout(voteDropTimer)
+    voteTrail?.replaceChildren()
+    featuredShowcase.dataset.highlightState = 'ready'
   })
 }
 

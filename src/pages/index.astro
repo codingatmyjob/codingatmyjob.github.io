@@ -71,10 +71,26 @@ const homeSchema = JSON.stringify({
               <h2 id="highlighted-work-heading">Highlights</h2>
             </div>
             {votesApi && (
-              <div class="feature-loading" role="status" aria-label="Loading highlights">
-                <span class="feature-loading-label">Loading highlights</span>
-                <span class="feature-loading-bar feature-loading-bar--lead"></span>
-                <span class="feature-loading-bar"></span>
+              <div class="feature-loading" role="status">
+                <svg class="feature-loading-track" viewBox="0 -38 320 118" fill="none" aria-hidden="true">
+                  <path class="feature-loading-ground" d="M12 72h296" stroke-dasharray="2 5" stroke-linecap="round" />
+                  <g class="feature-loading-droid">
+                    <g class="feature-loading-body">
+                      <g transform="translate(31 49)">
+                        <path class="feature-loading-leg feature-loading-leg--back" d="M0 0l3 10-5 11h8" />
+                      </g>
+                      <g transform="translate(35 49)">
+                        <path class="feature-loading-leg" d="M0 0l5 10-3 11h8" />
+                      </g>
+                      <g transform="translate(14 6) scale(.075)">
+                        <path fill="currentColor" d="M33 135V24h442v111H312v175c-34 29-73 58-116 85V135H33Zm163 391c42-22 81-46 116-71v140H196Z" />
+                        <path class="feature-loading-slash" d="M407 219c27-30 49-59 68-84h137C566 209 469 343 312 455V310c36-31 68-62 95-91ZM33 473c60-21 115-49 163-78v131c-50 27-104 50-163 69Z" />
+                      </g>
+                    </g>
+                    <g class="feature-loading-votes" />
+                  </g>
+                </svg>
+                <span>Loading highlights</span>
               </div>
             )}
             <div class="feature-grid">
