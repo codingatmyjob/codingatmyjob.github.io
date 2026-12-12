@@ -33,6 +33,9 @@ if (featuredShowcase) {
       ${items.length > 1 ? `<div class="feature-picks">${items.slice(1).map((item) => renderFeaturedCard(item, false)).join('')}</div>` : ''}
     `
   }
+  const showFeatured = () => {
+    featuredShowcase.dataset.highlightState = 'ready'
+  }
   const renderFeaturedCard = (item, lead) => {
     const previewGif = item.previewGif ? `${basePath}${item.previewGif}` : ''
     const imageSrc = imageFor(item.imageSrc)
@@ -65,9 +68,11 @@ if (featuredShowcase) {
     const featured = highlightedArticles(articlesData, counts)
     renderFeatured(featured)
     showFeaturedVoteCounts(counts)
+    showFeatured()
   }).catch((error) => {
     console.warn('Could not load highlighted article vote totals:', error)
     renderFeatured(recentArticles(articlesData))
+    showFeatured()
   })
 }
 

@@ -63,13 +63,20 @@ const homeSchema = JSON.stringify({
 
   <section class="content-area">
     <div id="articles-view">
-      <div class="portfolio-showcase" id="portfolio-showcase" data-votes-api={votesApi} data-base-path={basePath}>
+      <div class="portfolio-showcase" id="portfolio-showcase" data-votes-api={votesApi} data-highlight-state={votesApi ? 'loading' : undefined} data-base-path={basePath}>
         <PortfolioIntro pageTitle={pageTitle} />
         {featured.length > 0 && (
           <section aria-labelledby="highlighted-work-heading">
             <div class="portfolio-section-heading">
               <h2 id="highlighted-work-heading">Highlights</h2>
             </div>
+            {votesApi && (
+              <div class="feature-loading" role="status" aria-label="Loading highlights">
+                <span class="feature-loading-label">Loading highlights</span>
+                <span class="feature-loading-bar feature-loading-bar--lead"></span>
+                <span class="feature-loading-bar"></span>
+              </div>
+            )}
             <div class="feature-grid">
               <div class="feature-lead">
                 <ArticleCard item={featured[0]} basePath={basePath} priority isFeatured />
