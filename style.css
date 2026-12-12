@@ -2390,7 +2390,7 @@ html[data-theme="light"] .footer-icon-dark {
   padding: 20px;
   border: 1px solid var(--article-card-border, var(--border));
   border-radius: 8px;
-  background: var(--bg-secondary);
+  background: transparent;
   color: var(--text-primary);
   font: 600 .85rem / 1.35 var(--display-font);
 }
