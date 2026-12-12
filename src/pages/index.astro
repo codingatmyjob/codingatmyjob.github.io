@@ -13,9 +13,10 @@ const description = 'Explore cybersecurity and data science projects, interactiv
 const canonical = getSiteUrl()
 const catalogItems = {
   all: articlesData,
-  certs: articlesData.filter((article) => article.tags.includes('Cert')),
+  certs: articlesData.filter((article) => article.tags.includes('Cert') || article.tags.includes('Badge')),
   demos: articlesData.filter((article) => article.tags.includes('Demo')),
-  htb: articlesData.filter((article) => article.tags.includes('HTB'))
+  htb: articlesData.filter((article) => article.tags.includes('HTB')),
+  bboti: articlesData.filter((article) => article.tags.includes('BBOTI'))
 }
 const activityDate = (article) => article?.updatedAt || article?.publishedAt || ''
 const latestArticle = (items) => [...items].sort((a, b) =>
@@ -34,9 +35,10 @@ const latestActivityLabel = (article) => {
 }
 const catalogs = [
   { id: 'all', title: 'All Articles', description: 'Browse the full collection of project notes, guides, reviews, and experiments.', items: catalogItems.all },
-  { id: 'certs', title: 'Certifications', description: 'Explore exam reviews, preparation notes, and lessons learned along the way.', items: catalogItems.certs },
+  { id: 'certs', title: 'Certifications', description: 'Explore exam reviews, certifications and badges, preparation notes, and lessons learned.', items: catalogItems.certs },
   { id: 'demos', title: 'Demos', description: 'Try hands-on experiments, interactive tools, and working project prototypes.', items: catalogItems.demos },
-  { id: 'htb', title: 'HTB Writeups', description: 'Read Hack The Box machine writeups, lab notes, and useful command references.', items: catalogItems.htb }
+  { id: 'htb', title: 'HTB Writeups', description: 'Read Hack The Box machine writeups, lab notes, and useful command references.', items: catalogItems.htb },
+  { id: 'bboti', title: 'Building Blocks of the Internet', description: 'Explore the systems and protocols that quietly keep the internet running, and learn what happens when they fail.', items: catalogItems.bboti }
 ]
 const orderedCatalogs = [...catalogs].sort((a, b) => {
   const dateDifference = activityDate(latestArticle(b.items)).localeCompare(activityDate(latestArticle(a.items)))

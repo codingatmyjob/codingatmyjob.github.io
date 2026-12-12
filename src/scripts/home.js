@@ -337,9 +337,9 @@ if (config && grid) {
     const term = normalize(query.trim())
     if (showcase) showcase.hidden = Boolean(term || selectedTags.length || sortOrder !== 'newest' || catalog !== 'all')
     searchThrobber.hidden = !term
-    const catalogTags = { certs: 'Cert', demos: 'Demo', htb: 'HTB' }
+    const catalogTags = { certs: ['Cert', 'Badge'], demos: ['Demo'], htb: ['HTB'] }
     const catalogTag = catalogTags[catalog]
-    let filtered = articles.filter((article) => !catalogTag || article.tags.includes(catalogTag))
+    let filtered = articles.filter((article) => !catalogTag || catalogTag.some((tag) => article.tags.includes(tag)))
     filtered = filtered.filter((article) =>
       selectedTags.every((tag) => article.tags.some((articleTag) => articleTag.toLowerCase() === tag.toLowerCase()))
     )

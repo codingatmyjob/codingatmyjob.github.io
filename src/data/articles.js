@@ -3,6 +3,28 @@ import { getUpdatedDate } from './articleDates'
 
 const baseArticlesData = [
   {
+    id: 'github-copilot-levels-badge',
+    path: 'articles/github-copilot-levels-badge',
+    publishedAt: '2026-12-11',
+    date: 'December 11, 2026',
+    title: 'GitHub Copilot Levels and the Proficiency Badge',
+    description: 'Check your GitHub Copilot proficiency and earn a free badge.',
+    tags: ['Badge', 'AI', 'Microsoft', 'GitHub Copilot'],
+    imageSrc: 'images/cover/github-copilot-pro-badge.png',
+    imageAlt: 'GitHub Copilot Pro Badge at the Proficient level'
+  },
+  {
+    id: 'bboti-01-names-dns',
+    path: 'articles/bboti-01-names-dns',
+    publishedAt: '2026-12-11',
+    date: 'December 11, 2026',
+    title: 'BBOTI #1 - Names: DNS',
+    description: 'A beginner-friendly introduction to DNS, how domain names resolve to IP addresses, and why DNS failures can affect services.',
+    tags: ['Notes', 'BBOTI', 'DNS', 'Networking'],
+    imageSrc: 'images/cover/dns.gif',
+    imageAlt: 'A dot follows a DNS lookup from the device through the resolver, root, TLD, and authoritative nameserver, then returns to the device.'
+  },
+  {
     id: 'how-fit-am-i',
     path: 'articles/how-fit-am-i',
     publishedAt: '2026-11-20',
@@ -67,7 +89,7 @@ const baseArticlesData = [
     date: 'June 26, 2026',
     title: 'How I passed Microsoft Azure AI Fundamentals',
     description: 'AI-900 review, study resources used, exam-day tips, and upcoming test changes.',
-    tags: ['Cert', 'AI'],
+    tags: ['Cert', 'AI', 'Microsoft'],
     imageSrc: 'images/cover/ai-900.svg',
     imageAlt: 'How I passed Microsoft Azure AI Fundamentals'
   },
@@ -124,7 +146,7 @@ const baseArticlesData = [
     date: 'May 15, 2026',
     title: 'How I Passed OCI Foundations Associate',
     description: 'An OCI Foundations Associate review, and opinions on the Oracle course.',
-    tags: ['Cert', 'Cloud'],
+    tags: ['Cert', 'Cloud', 'Oracle'],
     imageSrc: 'images/cover/OCI25FNDCFA.png',
     imageAlt: 'How I Passed OCI Foundations Associate'
   },
@@ -202,7 +224,7 @@ const baseArticlesData = [
     date: 'October 26, 2025',
     title: 'How I passed CompTIA Security+ SY0-701',
     description: 'A Security+ review, glimpse into my study plan, resources used, and testing skills that helped me pass.',
-    tags: ['Cert', 'Security'],
+    tags: ['Cert', 'Security', 'CompTIA'],
     imageSrc: 'images/cover/secplus.png',
     imageAlt: 'How I passed CompTIA Security+',
     imageClassName: 'article-card-image--default'
@@ -214,7 +236,7 @@ const baseArticlesData = [
     date: 'October 26, 2025',
     title: 'How I passed CompTIA Network+ N10-009',
     description: 'A Network+ review, including study resources used, and exam-day tips that helped me pass.',
-    tags: ['Cert', 'Networking'],
+    tags: ['Cert', 'Networking', 'CompTIA'],
     imageSrc: 'images/cover/netplus.png',
     imageAlt: 'How I passed CompTIA Network+',
     imageClassName: 'article-card-image--default'

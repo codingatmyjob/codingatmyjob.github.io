@@ -10,7 +10,8 @@ export function getStaticPaths() {
     { params: { catalog: 'all' } },
     { params: { catalog: 'certs' } },
     { params: { catalog: 'demos' } },
-    { params: { catalog: 'htb' } }
+    { params: { catalog: 'htb' } },
+    { params: { catalog: 'bboti' } }
   ]
 }
 
@@ -25,8 +26,8 @@ const catalogConfig = {
   },
   certs: {
     title: 'Certifications',
-    description: 'Exam reviews, study notes, and lessons from certification prep.',
-    items: articlesData.filter((article) => article.tags.includes('Cert'))
+    description: 'Exam reviews, certifications and badges, study notes, and lessons learned.',
+    items: articlesData.filter((article) => article.tags.includes('Cert') || article.tags.includes('Badge'))
   },
   demos: {
     title: 'Demos',
@@ -37,6 +38,11 @@ const catalogConfig = {
     title: 'HTB Writeups',
     description: 'Hack The Box machines, labs, cheatsheets, and penetration testing notes.',
     items: articlesData.filter((article) => article.tags.includes('HTB'))
+  },
+  bboti: {
+    title: 'Building Blocks of the Internet',
+    description: 'Explore the systems and protocols that quietly keep the internet running, and learn what happens when they fail.',
+    items: articlesData.filter((article) => article.tags.includes('BBOTI'))
   }
 }[catalog]
 const tags = [...new Set(catalogConfig.items.flatMap((article) => article.tags))].sort()

@@ -1,87 +1,93 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-04T22:08:06.639Z",
+  "generatedAt": "2026-12-12T00:12:19.579Z",
   "method": "tfidf+kmeans+cosine",
   "minRelatedScore": 0.11,
-  "maxObservedScore": 0.53721,
-  "articleCount": 19,
+  "maxObservedScore": 0.580269,
+  "articleCount": 21,
   "k": 3,
   "clusters": [
     {
       "id": 0,
-      "size": 13,
+      "size": 6,
       "tags": [
-        "project",
-        "javascript",
-        "webapp",
-        "python",
-        "api",
-        "demo"
+        "ai",
+        "microsoft",
+        "htb",
+        "notes",
+        "bboti",
+        "dns"
       ]
     },
     {
       "id": 1,
-      "size": 4,
+      "size": 12,
       "tags": [
-        "cert",
-        "ai",
-        "networking",
-        "cloud",
+        "javascript",
+        "project",
+        "api",
+        "webapp",
+        "notes",
         "security"
       ]
     },
     {
       "id": 2,
-      "size": 2,
+      "size": 3,
       "tags": [
+        "cert",
+        "networking",
+        "comptia",
         "notes",
-        "data science",
-        "javascript",
         "http",
         "api"
       ]
     }
   ],
   "items": {
-    "creating-a-pokemon-stock-bot": {
+    "bboti-01-names-dns": {
       "cluster": 0,
+      "related": []
+    },
+    "creating-a-pokemon-stock-bot": {
+      "cluster": 1,
       "related": [
         {
           "slug": "discord-spotify-activity-tracker",
-          "score": 0.283171
+          "score": 0.284134
         },
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.184244
+          "score": 0.18479
         },
         {
           "slug": "how-fit-am-i",
-          "score": 0.12632
+          "score": 0.124153
         },
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.118698
+          "score": 0.117513
         }
       ]
     },
     "cruise-size-comparisons": {
-      "cluster": 0,
+      "cluster": 1,
       "related": [
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.185828
+          "score": 0.1856
         },
         {
           "slug": "typeahead-demo",
-          "score": 0.183688
+          "score": 0.183609
         },
         {
           "slug": "how-i-built-a-related-articles-recommender",
-          "score": 0.177072
+          "score": 0.178597
         },
         {
           "slug": "traffic-live-object-detection",
-          "score": 0.132553
+          "score": 0.132447
         }
       ]
     },
@@ -90,112 +96,125 @@
       "related": [
         {
           "slug": "creating-a-pokemon-stock-bot",
-          "score": 0.283171
+          "score": 0.284134
+        }
+      ]
+    },
+    "github-copilot-levels-badge": {
+      "cluster": 0,
+      "related": [
+        {
+          "slug": "how-i-passed-azure-ai-fundamentals",
+          "score": 0.244451
         }
       ]
     },
     "how-fit-am-i": {
-      "cluster": 0,
+      "cluster": 1,
       "related": [
         {
           "slug": "typeahead-demo",
-          "score": 0.210436
+          "score": 0.210447
         },
         {
           "slug": "how-i-built-a-related-articles-recommender",
-          "score": 0.144959
+          "score": 0.142135
         },
         {
           "slug": "creating-a-pokemon-stock-bot",
-          "score": 0.12632
+          "score": 0.124153
         },
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.120716
+          "score": 0.118572
         }
       ]
     },
     "how-i-built-a-related-articles-recommender": {
-      "cluster": 2,
+      "cluster": 1,
       "related": [
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.253741
+          "score": 0.247187
         },
         {
           "slug": "using-prismjs-to-style-code",
-          "score": 0.188341
+          "score": 0.186002
         },
         {
           "slug": "cruise-size-comparisons",
-          "score": 0.177072
+          "score": 0.178597
         },
         {
           "slug": "how-fit-am-i",
-          "score": 0.144959
+          "score": 0.142135
         }
       ]
     },
     "how-i-built-an-article-upvote-system": {
-      "cluster": 0,
+      "cluster": 1,
       "related": [
         {
           "slug": "how-i-built-a-related-articles-recommender",
-          "score": 0.253741
+          "score": 0.247187
         },
         {
           "slug": "new-http-query-method",
-          "score": 0.139973
+          "score": 0.139139
         },
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.12623
+          "score": 0.127666
         },
         {
           "slug": "creating-a-pokemon-stock-bot",
-          "score": 0.118698
+          "score": 0.117513
         },
         {
           "slug": "using-prismjs-to-style-code",
-          "score": 0.118107
+          "score": 0.116345
         }
       ]
     },
     "how-i-passed-azure-ai-fundamentals": {
-      "cluster": 1,
+      "cluster": 0,
       "related": [
         {
           "slug": "how-i-passed-oci-foundations-associate",
-          "score": 0.353191
+          "score": 0.296848
+        },
+        {
+          "slug": "github-copilot-levels-badge",
+          "score": 0.244451
         },
         {
           "slug": "how-i-passed-network-plus",
-          "score": 0.254504
+          "score": 0.223636
         },
         {
           "slug": "how-i-passed-security-plus",
-          "score": 0.252935
+          "score": 0.216791
         }
       ]
     },
     "how-i-passed-network-plus": {
-      "cluster": 1,
+      "cluster": 2,
       "related": [
         {
           "slug": "how-i-passed-security-plus",
-          "score": 0.53721
-        },
-        {
-          "slug": "how-i-passed-oci-foundations-associate",
-          "score": 0.259213
+          "score": 0.580269
         },
         {
           "slug": "how-i-passed-azure-ai-fundamentals",
-          "score": 0.254504
+          "score": 0.223636
+        },
+        {
+          "slug": "how-i-passed-oci-foundations-associate",
+          "score": 0.219675
         },
         {
           "slug": "VirtualBox-Home-Lab-Setup",
-          "score": 0.152761
+          "score": 0.136275
         }
       ]
     },
@@ -204,15 +223,15 @@
       "related": [
         {
           "slug": "how-i-passed-azure-ai-fundamentals",
-          "score": 0.353191
+          "score": 0.296848
         },
         {
           "slug": "how-i-passed-network-plus",
-          "score": 0.259213
+          "score": 0.219675
         },
         {
           "slug": "how-i-passed-security-plus",
-          "score": 0.254232
+          "score": 0.213785
         }
       ]
     },
@@ -221,19 +240,19 @@
       "related": [
         {
           "slug": "how-i-passed-network-plus",
-          "score": 0.53721
-        },
-        {
-          "slug": "how-i-passed-oci-foundations-associate",
-          "score": 0.254232
+          "score": 0.580269
         },
         {
           "slug": "how-i-passed-azure-ai-fundamentals",
-          "score": 0.252935
+          "score": 0.216791
+        },
+        {
+          "slug": "how-i-passed-oci-foundations-associate",
+          "score": 0.213785
         },
         {
           "slug": "VirtualBox-Home-Lab-Setup",
-          "score": 0.19142
+          "score": 0.194101
         }
       ]
     },
@@ -242,7 +261,7 @@
       "related": [
         {
           "slug": "HTB-Command-Cheatsheet",
-          "score": 0.315686
+          "score": 0.315452
         }
       ]
     },
@@ -251,7 +270,7 @@
       "related": [
         {
           "slug": "HTB-Artificial-Writeup",
-          "score": 0.315686
+          "score": 0.315452
         }
       ]
     },
@@ -260,121 +279,121 @@
       "related": [
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.139973
+          "score": 0.139139
         }
       ]
     },
     "playing-in-traffic-and-heatmaps": {
-      "cluster": 0,
+      "cluster": 1,
       "related": [
         {
           "slug": "cruise-size-comparisons",
-          "score": 0.185828
+          "score": 0.1856
         },
         {
           "slug": "creating-a-pokemon-stock-bot",
-          "score": 0.184244
+          "score": 0.18479
         },
         {
           "slug": "traffic-live-object-detection",
-          "score": 0.172583
+          "score": 0.172775
         },
         {
           "slug": "typeahead-demo",
-          "score": 0.151542
+          "score": 0.150977
         },
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.12623
+          "score": 0.127666
         },
         {
           "slug": "how-fit-am-i",
-          "score": 0.120716
+          "score": 0.118572
         }
       ]
     },
     "prompt-injection-demo": {
-      "cluster": 0,
+      "cluster": 1,
       "related": [
         {
           "slug": "traffic-live-object-detection",
-          "score": 0.149407
+          "score": 0.143387
         },
         {
           "slug": "typeahead-demo",
-          "score": 0.11932
+          "score": 0.121088
         }
       ]
     },
     "traffic-live-object-detection": {
-      "cluster": 0,
+      "cluster": 1,
       "related": [
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.172583
+          "score": 0.172775
         },
         {
           "slug": "prompt-injection-demo",
-          "score": 0.149407
+          "score": 0.143387
         },
         {
           "slug": "using-prismjs-to-style-code",
-          "score": 0.133373
+          "score": 0.133341
         },
         {
           "slug": "cruise-size-comparisons",
-          "score": 0.132553
+          "score": 0.132447
         }
       ]
     },
     "typeahead-demo": {
-      "cluster": 0,
+      "cluster": 2,
       "related": [
         {
           "slug": "how-fit-am-i",
-          "score": 0.210436
+          "score": 0.210447
         },
         {
           "slug": "cruise-size-comparisons",
-          "score": 0.183688
+          "score": 0.183609
         },
         {
           "slug": "playing-in-traffic-and-heatmaps",
-          "score": 0.151542
+          "score": 0.150977
         },
         {
           "slug": "prompt-injection-demo",
-          "score": 0.11932
+          "score": 0.121088
         }
       ]
     },
     "using-prismjs-to-style-code": {
-      "cluster": 0,
+      "cluster": 1,
       "related": [
         {
           "slug": "how-i-built-a-related-articles-recommender",
-          "score": 0.188341
+          "score": 0.186002
         },
         {
           "slug": "traffic-live-object-detection",
-          "score": 0.133373
+          "score": 0.133341
         },
         {
           "slug": "how-i-built-an-article-upvote-system",
-          "score": 0.118107
+          "score": 0.116345
         }
       ]
     },
     "VirtualBox-Home-Lab-Setup": {
-      "cluster": 0,
+      "cluster": 1,
       "related": [
         {
           "slug": "how-i-passed-security-plus",
-          "score": 0.19142
+          "score": 0.194101
         },
         {
           "slug": "how-i-passed-network-plus",
-          "score": 0.152761
+          "score": 0.136275
         }
       ]
     }

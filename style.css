@@ -844,9 +844,14 @@ body::-webkit-scrollbar-thumb,body.article-open::-webkit-scrollbar-thumb{backgro
   width:100%;
   min-width:0;
 }
+#article-view article .dns-demo .dns-demo-scenario-dropdown{
+  left:0;
+  width:100%;
+  min-width:0;
+}
 
 #articles-controls-root :is(.sort-dropdown,.filter-panel),
-#article-view article :is(.fitness-dropdown-wrap .sort-dropdown,.cruise-dropdown,.typeahead-dropdown){
+#article-view article :is(.fitness-dropdown-wrap .sort-dropdown,.cruise-dropdown,.typeahead-dropdown,.dns-demo-scenario-dropdown){
   top:100%;
   background:var(--control-panel-bg);
   border:1px solid var(--control-panel-border);
@@ -863,22 +868,26 @@ body::-webkit-scrollbar-thumb,body.article-open::-webkit-scrollbar-thumb{backgro
   padding:4px;
 }
 
-#articles-controls-root .sort-options-list{
+#articles-controls-root .sort-options-list,
+#article-view article .dns-demo-scenario-dropdown .sort-options-list{
   gap:0;
 }
 
-#articles-controls-root .sort-option{
+#articles-controls-root .sort-option,
+#article-view article .dns-demo-scenario-dropdown .sort-option{
   padding:8px 12px;
   border-radius:4px;
 }
 
-#articles-controls-root .sort-option.active{
+#articles-controls-root .sort-option.active,
+#article-view article .dns-demo-scenario-dropdown .sort-option.active{
   background:var(--control-selected-bg);
   color:var(--control-selected-ink);
 }
 
 @media (hover: hover) {
-  #articles-controls-root .sort-option:not(.active):hover{
+  #articles-controls-root .sort-option:not(.active):hover,
+  #article-view article .dns-demo-scenario-dropdown .sort-option:not(.active):hover{
     background:var(--control-bg-hover);
   }
 }
@@ -1022,6 +1031,9 @@ a.article-card{display:block;color:inherit;text-decoration:none}
 a.article-card:focus-visible{outline:2px solid var(--text-primary);outline-offset:2px}
 a.related-carousel-card{display:flex;color:inherit;text-decoration:none}
 a.related-carousel-card:focus-visible{outline:none;box-shadow:0 0 0 2px color-mix(in srgb, var(--bg-primary) 70%, transparent),0 0 0 4px color-mix(in srgb, var(--accent) 30%, transparent)}
+/* Treat covers as part of the link for the browser's context menu. */
+a.article-card .article-card-image,
+a.related-carousel-card .related-carousel-image{pointer-events:none}
 
 .no-results {
   grid-column: 1 / -1;
@@ -1294,10 +1306,6 @@ html.article-layout-wide-pending #articles-grid { visibility: hidden; }
 }
 #article-view .article-home-btn-icon{font-size:1rem;line-height:1}
 #article-view .article-share-icon{width:18px;height:18px}
-#article-view .article-home-link {
-  justify-content: center;
-  min-width: 44px;
-}
 #article-view [data-catalog-return][hidden] { display: none; }
 
 .article-container{
@@ -1779,7 +1787,7 @@ header > .title, header .title{position:absolute;top:50%;transform:translateY(-5
   transition:transform .15s,filter .15s,background-color .2s,border-color .2s,box-shadow .2s,color .2s;
 }
 @media (hover: hover) {
-  #article-view article button:not(.sort-option,.code-copy-trigger):not(:disabled):hover:not(:where(.fitness-dropdown-wrap .sort-toggle)){
+  #article-view article button:not(.sort-option,.code-copy-trigger,.dns-demo-part,.dns-demo-scenario-toggle):not(:disabled):hover:not(:where(.fitness-dropdown-wrap .sort-toggle)){
     border-color:var(--demo-accent);
     filter:brightness(1.08);
     transform:translateY(-1px);
@@ -1787,12 +1795,12 @@ header > .title, header .title{position:absolute;top:50%;transform:translateY(-5
   #article-view article .fitness-dropdown-wrap .sort-toggle:hover:not(:disabled){
     background:var(--control-bg-hover);
   }
-  [data-theme="light"] #article-view article button:not(.sort-option,.code-copy-trigger):not(:disabled):hover:not(:where(.selected-chip button,.fitness-dropdown-wrap .sort-toggle,.fitness-submit,.pit-btn-primary,.traffic-toggle-primary,.tl-btn.primary,.chat-send,.tab.active)){
+  [data-theme="light"] #article-view article button:not(.sort-option,.code-copy-trigger,.dns-demo-part,.dns-demo-scenario-toggle):not(:disabled):hover:not(:where(.selected-chip button,.fitness-dropdown-wrap .sort-toggle,.fitness-submit,.pit-btn-primary,.traffic-toggle-primary,.tl-btn.primary,.chat-send,.tab.active)){
     background:var(--control-bg-hover);
     filter:none;
   }
 }
-#article-view article button:not(.sort-option,.code-copy-trigger):not(:disabled):active{
+#article-view article button:not(.sort-option,.code-copy-trigger,.dns-demo-scenario-toggle):not(:disabled):active{
   transform:translateY(0);
 }
 #article-view article button:focus-visible:not(:where(.code-copy-trigger)){
@@ -2149,10 +2157,12 @@ html[data-theme="light"] .footer-icon-dark {
 
 .catalog-switcher--home .catalog-card {
   grid-template-columns: minmax(0, 1fr) max-content;
-  grid-template-rows: minmax(72px, 1fr);
-  align-items: center;
-  min-height: 112px;
-  padding: 16px 20px;
+  grid-template-rows: auto;
+  align-items: start;
+  min-height: 0;
+  row-gap: 8px;
+  column-gap: 12px;
+  padding: clamp(12px, 2vw, 22px);
   border-radius: 10px;
   background: var(--header-bg);
   border-color: var(--portfolio-outline, var(--border));
@@ -2164,38 +2174,36 @@ html[data-theme="light"] .footer-icon-dark {
 }
 
 .catalog-switcher--home .catalog-copy {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: center;
-  gap: 7px;
+  display: contents;
 }
 
 .catalog-switcher--home .catalog-title {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 5px 10px;
-  color: inherit;
+  display: contents;
 }
 
 .catalog-switcher--home .catalog-copy strong {
+  grid-area: 1 / 1;
   font-size: clamp(1.15rem, 2vw, 1.55rem);
 }
 
 .catalog-switcher--home .catalog-entry-count {
+  grid-area: 2 / 1 / 2 / -1;
   font-size: .78rem;
+  line-height: 1.15;
   font-weight: 600;
   white-space: nowrap;
 }
 
 .catalog-switcher--home .catalog-copy .catalog-description {
-  max-width: 52ch;
+  grid-area: 3 / 1 / 4 / -1;
+  max-width: none;
   color: var(--muted-ink);
   font-size: .98rem;
   line-height: 1.45;
 }
 
 .catalog-switcher--home .catalog-meta {
+  grid-area: 2 / 2;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -2207,7 +2215,7 @@ html[data-theme="light"] .footer-icon-dark {
 }
 
 .catalog-switcher--home .catalog-meta > span {
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .catalog-card {
@@ -2476,7 +2484,7 @@ html[data-theme="light"] .footer-icon-dark {
 .feature-lead .article-title {
   font-size: clamp(1.65rem, 4vw, 2.75rem);
 }
-.feature-picks .article-tags { margin-top: 10px; }
+:is(.feature-lead, .feature-picks) .article-tags { margin-top: 10px; }
 :is(.feature-grid, #articles-grid) .article-description {
   color: var(--muted-ink);
   font: .9rem / 1.55 var(--display-font);
@@ -2776,9 +2784,14 @@ html[data-theme="light"] .footer-icon-dark {
 
 @media (max-width: 900px) {
   .catalog-switcher { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog-switcher--home {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .catalog-section { margin-right: 20px; margin-left: 20px; }
   #articles-grid:not([data-layout="wide"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+
 
 @media (max-width: 700px) {
   .feature-grid { grid-template-columns: minmax(0, 1fr); }
@@ -2791,31 +2804,6 @@ html[data-theme="light"] .footer-icon-dark {
   }
   .catalog-switcher--home {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .catalog-switcher--home .catalog-card {
-    grid-template-columns: minmax(0, 1fr) minmax(0, auto);
-    grid-template-rows: auto auto auto;
-    gap: 7px 12px;
-    min-height: 0;
-    padding: 12px 14px;
-  }
-  .catalog-switcher--home :is(.catalog-copy, .catalog-title) { display: contents; }
-  .catalog-switcher--home .catalog-title strong {
-    grid-area: 1 / 1 / 2 / -1;
-  }
-  .catalog-switcher--home .catalog-entry-count { grid-area: 3 / 1; }
-  .catalog-switcher--home .catalog-copy .catalog-description {
-    grid-area: 2 / 1 / 3 / -1;
-    max-width: none;
-    font-size: .9rem;
-    line-height: 1.4;
-  }
-  .catalog-switcher--home .catalog-meta {
-    grid-area: 3 / 2;
-  }
-  .catalog-switcher--home .catalog-meta > span {
-    color: var(--muted-ink);
-    white-space: normal;
   }
   .catalog-switcher--home .catalog-card:hover { transform: none; box-shadow: none; }
   .catalog-section {
