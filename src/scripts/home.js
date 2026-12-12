@@ -82,7 +82,7 @@ if (featuredShowcase) {
         ], { duration: 420, easing: 'ease-in' }).onfinish = () => particle.remove()
       }
       scheduleVoteDrop()
-    }, 250 + Math.random() * 250)
+    }, 300 + Math.random() * 200)
   }
   if (voteTrail && allowMotion.matches) scheduleVoteDrop()
 
