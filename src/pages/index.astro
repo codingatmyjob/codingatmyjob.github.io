@@ -38,7 +38,7 @@ const catalogs = [
   { id: 'certs', title: 'Certifications', description: 'Explore exam reviews, certifications and badges, preparation notes, and lessons learned.', items: catalogItems.certs },
   { id: 'demos', title: 'Demos', description: 'Try hands-on experiments, interactive tools, and working project prototypes.', items: catalogItems.demos },
   { id: 'htb', title: 'HTB Writeups', description: 'Read Hack The Box machine writeups, lab notes, and useful command references.', items: catalogItems.htb },
-  { id: 'bboti', title: 'Building Blocks of the Internet', description: 'Explore the systems and protocols that quietly keep the internet running, and learn what happens when they fail.', items: catalogItems.bboti }
+  { id: 'bboti', title: 'BBOTI', description: 'Explore the systems and protocols that quietly keep the internet running, and learn what happens when they fail.', items: catalogItems.bboti }
 ]
 const orderedCatalogs = [...catalogs].sort((a, b) => {
   const dateDifference = activityDate(latestArticle(b.items)).localeCompare(activityDate(latestArticle(a.items)))

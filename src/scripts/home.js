@@ -101,7 +101,7 @@ if (config && grid) {
   let selectedTags = [...new Set((params.get('tags') || '').split(',').filter(Boolean)
     .map((tag) => tag.toLowerCase() === 'claude code' ? 'Claude' : tag))]
   let sortOrder = sortOptions.has(params.get('sort')) ? params.get('sort') : 'newest'
-  let catalog = ['all', 'certs', 'demos', 'htb'].includes(standaloneCatalog)
+  let catalog = ['all', 'certs', 'demos', 'htb', 'bboti'].includes(standaloneCatalog)
     ? standaloneCatalog
     : catalogButtons.some((button) => button.dataset.catalog === params.get('catalog'))
       ? params.get('catalog')
@@ -393,7 +393,8 @@ if (config && grid) {
       all: 'All Articles',
       certs: 'Certifications',
       demos: 'Demos',
-      htb: 'HTB Writeups'
+      htb: 'HTB Writeups',
+      bboti: 'BBOTI'
     }
     catalogButtons.forEach((button) => {
       button.setAttribute('aria-pressed', String(button.dataset.catalog === catalog))

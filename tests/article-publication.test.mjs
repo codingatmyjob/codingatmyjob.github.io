@@ -11,7 +11,7 @@ it('only serves articles listed in the published catalog', () => {
   expect(publicArticles).toEqual(catalogPaths)
 })
 
-it('adds sidebar sharing without replacing main attributes or adding article-only actions', () => {
+it('adds sidebar sharing without replacing main attributes or adding navigation actions', () => {
   const html = addPageToolbar('<main data-dashboard="status"><h1>Status Hub</h1></main>', {
     basePath: '/portfolio/',
     title: 'Status "Hub" & Updates',
@@ -20,9 +20,9 @@ it('adds sidebar sharing without replacing main attributes or adding article-onl
   })
 
   expect(html).toMatch(/^<main data-dashboard="status"><div class="article-home-nav">/)
-  expect(html).toContain('href="/portfolio/" aria-label="Home"')
   expect(html).toContain('aria-label="Share page" data-share-title="Status &quot;Hub&quot; &amp; Updates"')
   expect(html).toContain('data-share-url="https://example.com/portfolio/sidebar/status-hub/"')
+  expect(html).not.toContain('aria-label="Home"')
   expect(html).not.toContain('data-catalog-return')
   expect(html).not.toContain('data-article-vote')
 })

@@ -132,16 +132,18 @@ if (catalogReturnLink && document.referrer) {
   const homePath = catalogReturnLink.dataset.catalogReturn
   const label = catalogReturnLink.querySelector('[data-catalog-return-label]')
   if (referrer.origin === location.origin && homePath && label && referrer.pathname.startsWith(homePath)) {
-    const catalog = referrer.pathname.slice(homePath.length).match(/^catalog\/(all|certs|demos|htb)\/?$/)?.[1]
+    const catalog = referrer.pathname.slice(homePath.length).match(/^catalog\/(all|certs|demos|htb|bboti)\/?$/)?.[1]
+    const fromHome = referrer.pathname === homePath || referrer.pathname === homePath.replace(/\/?$/, '/')
     const catalogTitles = {
       all: 'All Articles',
       certs: 'Certifications',
       demos: 'Demos',
-      htb: 'HTB Writeups'
+      htb: 'HTB Writeups',
+      bboti: 'BBOTI'
     }
-    if (catalog) {
+    if (catalog || fromHome) {
       catalogReturnLink.href = `${referrer.pathname}${referrer.search}`
-      label.textContent = catalogTitles[catalog]
+      label.textContent = fromHome ? 'Home' : catalogTitles[catalog]
       catalogReturnLink.hidden = false
     }
   }
