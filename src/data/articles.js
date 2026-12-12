@@ -3,8 +3,9 @@ import { getUpdatedDate } from './articleDates'
 
 const baseArticlesData = [
   {
-    id: 'github-copilot-levels-badge',
-    path: 'articles/github-copilot-levels-badge',
+    id: 'github-copilot-levels-and-the-proficiency-badge',
+    path: 'articles/github-copilot-levels-and-the-proficiency-badge',
+    legacySlug: 'github-copilot-levels-badge',
     publishedAt: '2026-12-11',
     date: 'December 11, 2026',
     title: 'GitHub Copilot Levels and the Proficiency Badge',

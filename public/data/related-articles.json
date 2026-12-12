@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-12-12T00:12:19.579Z",
+  "generatedAt": "2026-12-12T00:14:51.374Z",
   "method": "tfidf+kmeans+cosine",
   "minRelatedScore": 0.11,
   "maxObservedScore": 0.580269,
@@ -100,7 +100,7 @@
         }
       ]
     },
-    "github-copilot-levels-badge": {
+    "github-copilot-levels-and-the-proficiency-badge": {
       "cluster": 0,
       "related": [
         {
@@ -184,7 +184,7 @@
           "score": 0.296848
         },
         {
-          "slug": "github-copilot-levels-badge",
+          "slug": "github-copilot-levels-and-the-proficiency-badge",
           "score": 0.244451
         },
         {
