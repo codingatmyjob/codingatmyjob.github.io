@@ -22,8 +22,8 @@ const metaByPage = {
     description: 'Meet Connor, the creator of Tangent, who works in networking, cybersecurity, and data analytics.',
     type: 'profile'
   },
-  'status-hub': {
-    title: 'Status Hub',
+  metrics: {
+    title: 'Metrics',
     description: 'Recent commits, deployments, and issues for Tangent.',
     type: 'website'
   }
@@ -42,9 +42,9 @@ const pageMeta = metaByPage[page] || {
 }
 const canonical = getSiteUrl(`sidebar/${page}/`)
 const rawMain = extractMainHtml(rawHtml)
-const isStatusHub = page === 'status-hub'
+const isMetrics = page === 'metrics'
 const mainHtml = addPageToolbar(addBaseToRootPaths(removeScripts(rawMain), basePath), {
-  basePath, title: pageMeta.title, description: pageMeta.description, canonical, besideHeading: isStatusHub
+  basePath, title: pageMeta.title, description: pageMeta.description, canonical, besideHeading: isMetrics
 })
 const scriptsHtml = extractBodyScripts(rawHtml).map((script) => addBaseToRootPaths(script, basePath)).join('\n')
 const headStyles = extractHeadStyles(rawHtml)
@@ -56,7 +56,7 @@ const jsonLd = extractJsonLd(rawHtml)
   description={pageMeta.description}
   canonical={canonical}
   type={pageMeta.type}
-  bodyClass={isStatusHub ? 'article-open article-page status-hub-page' : 'article-open article-page'}
+  bodyClass={isMetrics ? 'article-open article-page metrics-page' : 'article-open article-page'}
   hasOwnMain={Boolean(rawMain)}
 >
   {headStyles.map((css) => <style is:inline set:html={css}></style>)}

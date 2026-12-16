@@ -11,7 +11,7 @@ const loadLatestCommit = async () => {
   const link = sidebar?.querySelector('.sidebar-update-link')
   if (!link) return
 
-  const { fetchRecentGithubCommits } = await import('./status-hub.js')
+  const { fetchRecentGithubCommits } = await import('./github-metrics.js')
   const [commit] = await fetchRecentGithubCommits('codingatmyjob', 'codingatmyjob.github.io', 1)
   if (!/^[a-f0-9]{40}$/i.test(commit?.sha ?? '')) {
     console.warn('Latest GitHub commit unavailable; linking to commit history instead.')

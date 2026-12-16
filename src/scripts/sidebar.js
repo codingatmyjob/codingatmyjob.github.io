@@ -1,11 +1,11 @@
-import { hydrateGithubStats } from './status-hub.js'
+import { hydrateGithubStats } from './github-metrics.js'
 
-const statusHub = document.querySelector('.status-hub')
-if (statusHub) {
-  const message = statusHub.querySelector('.status-message')
+const metricsDashboard = document.querySelector('.metrics-dashboard')
+if (metricsDashboard) {
+  const message = metricsDashboard.querySelector('.status-message')
   message.hidden = false
   message.textContent = 'Loading GitHub data…'
-  hydrateGithubStats(statusHub).then((loaded) => {
+  hydrateGithubStats(metricsDashboard).then((loaded) => {
     if (loaded) message.hidden = true
     else message.textContent = 'Could not load GitHub data.'
   })

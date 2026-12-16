@@ -12,16 +12,16 @@ it('only serves articles listed in the published catalog', () => {
 })
 
 it('adds sidebar sharing without replacing main attributes or adding navigation actions', () => {
-  const html = addPageToolbar('<main data-dashboard="status"><h1>Status Hub</h1></main>', {
+  const html = addPageToolbar('<main data-dashboard="metrics"><h1>Metrics</h1></main>', {
     basePath: '/portfolio/',
-    title: 'Status "Hub" & Updates',
+    title: 'Metrics "Dashboard" & Updates',
     description: 'Recent changes',
-    canonical: 'https://example.com/portfolio/sidebar/status-hub/'
+    canonical: 'https://example.com/portfolio/sidebar/metrics/'
   })
 
-  expect(html).toMatch(/^<main data-dashboard="status"><div class="article-home-nav">/)
-  expect(html).toContain('aria-label="Share page" data-share-title="Status &quot;Hub&quot; &amp; Updates"')
-  expect(html).toContain('data-share-url="https://example.com/portfolio/sidebar/status-hub/"')
+  expect(html).toMatch(/^<main data-dashboard="metrics"><div class="article-home-nav">/)
+  expect(html).toContain('aria-label="Share page" data-share-title="Metrics &quot;Dashboard&quot; &amp; Updates"')
+  expect(html).toContain('data-share-url="https://example.com/portfolio/sidebar/metrics/"')
   expect(html).not.toContain('aria-label="Home"')
   expect(html).not.toContain('data-catalog-return')
   expect(html).not.toContain('data-article-vote')

@@ -4,6 +4,7 @@ import ArticleCard from '../components/ArticleCard.astro'
 import PortfolioIntro from '../components/PortfolioIntro.astro'
 import { articlesData } from '../data/articles.js'
 import { highlightedArticles } from '../lib/highlightedArticles.js'
+import { latestActivityLabel, orderedCatalogs } from '../lib/homeCatalogs.js'
 import { getSiteUrl } from '../siteUrls.js'
 
 const basePath = import.meta.env.BASE_URL || '/'
@@ -11,39 +12,6 @@ const votesApi = import.meta.env.PUBLIC_VOTES_API_URL?.trim()
 const pageTitle = 'Cybersecurity & Data Science Portfolio'
 const description = 'Explore cybersecurity and data science projects, interactive demos, technical notes, and experiments on Tangent.'
 const canonical = getSiteUrl()
-const catalogItems = {
-  all: articlesData,
-  certs: articlesData.filter((article) => article.tags.includes('Cert') || article.tags.includes('Badge')),
-  demos: articlesData.filter((article) => article.tags.includes('Demo')),
-  htb: articlesData.filter((article) => article.tags.includes('HTB')),
-  bboti: articlesData.filter((article) => article.tags.includes('BBOTI'))
-}
-const activityDate = (article) => article?.updatedAt || article?.publishedAt || ''
-const latestArticle = (items) => [...items].sort((a, b) =>
-  activityDate(b).localeCompare(activityDate(a))
-)[0]
-const latestActivityLabel = (article) => {
-  if (!article) return ''
-  if (!article.updatedAt) return `Posted ${article.date}`
-  const updatedDate = new Date(`${article.updatedAt}T00:00:00Z`).toLocaleDateString('en-US', {
-    timeZone: 'UTC',
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric'
-  })
-  return `Updated ${updatedDate}`
-}
-const catalogs = [
-  { id: 'all', title: 'All Articles', description: 'Browse the full collection of project notes, guides, reviews, and experiments.', items: catalogItems.all },
-  { id: 'certs', title: 'Certifications', description: 'Explore exam reviews, certifications and badges, preparation notes, and lessons learned.', items: catalogItems.certs },
-  { id: 'demos', title: 'Demos', description: 'Try hands-on experiments, interactive tools, and working project prototypes.', items: catalogItems.demos },
-  { id: 'htb', title: 'HTB Writeups', description: 'Read Hack The Box machine writeups, lab notes, and useful command references.', items: catalogItems.htb },
-  { id: 'bboti', title: 'BBOTI', description: 'Explore the systems and protocols that quietly keep the internet running, and learn what happens when they fail.', items: catalogItems.bboti }
-]
-const orderedCatalogs = [...catalogs].sort((a, b) => {
-  const dateDifference = activityDate(latestArticle(b.items)).localeCompare(activityDate(latestArticle(a.items)))
-  return dateDifference || b.items.length - a.items.length
-})
 const featured = highlightedArticles(articlesData)
 const homeSchema = JSON.stringify({
   '@context': 'https://schema.org',
@@ -114,23 +82,20 @@ const homeSchema = JSON.stringify({
           <h2>Explore the collection</h2>
         </div>
         <nav class="catalog-switcher catalog-switcher--home" aria-label="Article catalogs">
-          {orderedCatalogs.map((catalog) => {
-            const latest = latestArticle(catalog.items)
-            return (
-              <a href={`${basePath}catalog/${catalog.id}/`} class="catalog-card" data-catalog={catalog.id}>
-                <span class="catalog-copy">
-                  <span class="catalog-title">
-                    <strong>{catalog.title}</strong>
-                    <span class="catalog-entry-count">{catalog.entryCountText || `${catalog.items.length} ${catalog.items.length === 1 ? 'article' : 'articles'}`}</span>
-                  </span>
-                  <span class="catalog-description">{catalog.description}</span>
+          {orderedCatalogs.map((catalog) => (
+            <a href={`${basePath}catalog/${catalog.id}/`} class="catalog-card" data-catalog={catalog.id}>
+              <span class="catalog-copy">
+                <span class="catalog-title">
+                  <strong>{catalog.title}</strong>
+                  <span class="catalog-entry-count">{catalog.count} {catalog.count === 1 ? 'article' : 'articles'}</span>
                 </span>
-                <span class="catalog-meta">
-                  <span>{catalog.activityLabel || latestActivityLabel(latest)}</span>
-                </span>
-              </a>
-            )
-          })}
+                <span class="catalog-description">{catalog.description}</span>
+              </span>
+              <span class="catalog-meta">
+                <span>{latestActivityLabel(catalog.latest)}</span>
+              </span>
+            </a>
+          ))}
         </nav>
       </div>
 

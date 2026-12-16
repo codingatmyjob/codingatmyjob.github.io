@@ -1955,11 +1955,11 @@ html[data-theme="light"] .footer-icon-dark {
 .article-page .container:has(.related-carousel) > .site-footer {
   margin-top: calc(var(--related-divider-gap) - var(--related-track-end-padding));
 }
-.status-hub-page {
+.metrics-page {
   --page-max-width: 100%;
   --page-content-width: calc(100% - 2 * var(--page-inset));
 }
-.status-hub-page .site-footer { margin-top: 0; }
+.metrics-page .site-footer { margin-top: 0; }
 @media (max-width: 700px) {
   .article-page .scroll-top { --scroll-top-inset: var(--page-inset); }
 }
@@ -2737,12 +2737,12 @@ html[data-theme="light"] .footer-icon-dark {
   justify-content: space-between;
   gap: 4px 12px;
 }
-.status-hub {
+.metrics-dashboard {
   font: .95rem / 1.5 var(--display-font);
   overflow-wrap: anywhere;
 }
 
-#article-view .status-hub {
+#article-view .metrics-dashboard {
   padding-inline: 0;
   padding-block-start: 0;
   background: transparent;
@@ -2762,7 +2762,7 @@ html[data-theme="light"] .footer-icon-dark {
 .status-message,
 .status-note,
 .status-summary dt,
-.status-hub small,
+.metrics-dashboard small,
 .status-item-meta,
 .status-item-empty { color: var(--muted-ink); }
 .status-item-meta a { text-underline-offset: .2em; }

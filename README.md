@@ -17,6 +17,7 @@ Open [localhost:4321](http://localhost:4321). Run `npm run lint` and `npm test` 
 
 - See [Publishing an article manually](./PUBLISHING-ARTICLES.md) for the HTML template, catalog metadata, asset locations, and publishing checklist.
 - Edit homepage highlights in [index.astro](./src/pages/index.astro), the intro in [PortfolioIntro.astro](./src/components/PortfolioIntro.astro), and sidebar pages in [public/sidebar](./public/sidebar/).
+- The homepage and sidebar share the same activity-based category order from [homeCatalogs.js](./src/lib/homeCatalogs.js). The Metrics dashboard is served at `/sidebar/metrics/`.
 
 ## Deploying
 

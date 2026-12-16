@@ -1,6 +1,7 @@
 ---
 import '../../style.css'
 import BinaryBackground from '../components/BinaryBackground.astro'
+import { orderedCatalogs } from '../lib/homeCatalogs.js'
 import { getSiteUrl } from '../siteUrls.js'
 
 const {
@@ -75,6 +76,17 @@ const modified = [
     <meta name="twitter:image" content={image} />
     <slot name="head" />
     <script is:inline>
+      if (window.matchMedia('(pointer: coarse)').matches && !location.hash &&
+          performance.getEntriesByType('navigation')[0]?.type === 'reload' &&
+          history.scrollRestoration === 'auto') {
+        history.scrollRestoration = 'manual'
+        // Some browsers apply the saved offset after rendering the new document.
+        window.addEventListener('pageshow', () => requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, behavior: 'instant' })
+          history.scrollRestoration = 'auto'
+        }), { once: true })
+      }
+
       const colorScheme = window.matchMedia('(prefers-color-scheme: dark)')
       const tabIcon = document.getElementById('tab-icon')
       const appleTouchIcon = document.getElementById('apple-touch-icon')
@@ -146,25 +158,14 @@ const modified = [
                 <svg class="sidebar-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
                 About Me
               </a>
-              <a class="sidebar-item" href={sitePath('sidebar/status-hub/')} aria-current={isActivePath(sitePath('sidebar/status-hub/')) ? 'page' : undefined}>
+              <a class="sidebar-item" href={sitePath('sidebar/metrics/')} aria-current={isActivePath(sitePath('sidebar/metrics/')) ? 'page' : undefined}>
                 <svg class="sidebar-icon" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm8 0h8v-9h-8v9zm0-16v5h8V4h-8z" /></svg>
-                Status Hub
+                Metrics
               </a>
-              <a class="sidebar-item" href={sitePath('catalog/all/')} aria-current={isActivePath(sitePath('catalog/all/')) ? 'page' : undefined}>
-                All Articles
-              </a>
-              <a class="sidebar-item" href={sitePath('catalog/certs/')} aria-current={isActivePath(sitePath('catalog/certs/')) ? 'page' : undefined}>
-                Certifications
-              </a>
-              <a class="sidebar-item" href={sitePath('catalog/demos/')} aria-current={isActivePath(sitePath('catalog/demos/')) ? 'page' : undefined}>
-                Demos
-              </a>
-              <a class="sidebar-item" href={sitePath('catalog/htb/')} aria-current={isActivePath(sitePath('catalog/htb/')) ? 'page' : undefined}>
-                HTB Writeups
-              </a>
-              <a class="sidebar-item" href={sitePath('catalog/bboti/')} aria-current={isActivePath(sitePath('catalog/bboti/')) ? 'page' : undefined}>
-                BBOTI
-              </a>
+              {orderedCatalogs.map(({ id, title }) => {
+                const path = sitePath(`catalog/${id}/`)
+                return <a class="sidebar-item" href={path} aria-current={isActivePath(path) ? 'page' : undefined}>{title}</a>
+              })}
             </div>
             <div class="sidebar-bottom">
               <div class="sidebar-divider"></div>

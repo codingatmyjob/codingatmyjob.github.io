@@ -505,7 +505,7 @@ export async function hydrateGithubStats(root) {
     renderFeedItems(root, '[data-gh-feed-deployments]', deploymentFeed, 'No recent deployments.')
     return true
   } catch (error) {
-    console.error('Status Hub hydration failed:', error)
+    console.error('Metrics hydration failed:', error)
     return false
   }
 }
