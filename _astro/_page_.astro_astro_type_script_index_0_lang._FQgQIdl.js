@@ -1,0 +1,1 @@
+import{n as e}from"./github-metrics.Bg4nMIxk.js";var t=document.querySelector(`.metrics-dashboard`);if(t){let n=t.querySelector(`.status-message`);n.hidden=!1,n.textContent=`Loading GitHub data…`,e(t).then(e=>{e?n.hidden=!0:n.textContent=`Could not load GitHub data.`})}
