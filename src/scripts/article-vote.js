@@ -55,9 +55,15 @@ if (button && tally) {
   } catch (error) {
     console.warn('Could not read the local vote:', error)
   }
+  button.setAttribute('aria-disabled', 'true')
   button.hidden = false
   requestCount().then((count) => {
-    if (!submitted) showCount(count)
+    if (!submitted) {
+      showCount(count)
+      if (button.getAttribute('aria-pressed') !== 'true') {
+        button.removeAttribute('aria-disabled')
+      }
+    }
   }).catch((error) => {
     console.warn('Could not load helpful votes:', error)
   })
